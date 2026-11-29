@@ -4,10 +4,11 @@ import Image from 'next/image';
 import { Playfair_Display, Inter } from 'next/font/google';
 import { Code2, Target, Layers, ShieldCheck, Zap, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { motion, type Variants } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import React from 'react'; // <-- Importamos React para la aserción de tipos
 
 import VisitTracker from '@/app/(marketing)/components/VisitTracker';
 import SchemaMarkup from '@/components/SchemaMarkup';
+import { useSectionTracker } from '@/app/(marketing)/components/useSectionTracker';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -35,17 +36,24 @@ const staggerContainer: Variants = {
 };
 
 export default function AboutPage() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
+  // Trackers de analítica para secciones clave
+  const { ref: heroRef } = useSectionTracker({
+    sectionId: 'hero-about',
+    sectionName: 'Hero About',
+    minReadTime: 3000,
+  });
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsVisible(entry.isIntersecting),
-      { threshold: 0.1 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref: metodologiaRef } = useSectionTracker({
+    sectionId: 'metodologia-about',
+    sectionName: 'Metodologia About',
+    minReadTime: 3000,
+  });
+
+  const { ref: ctaRef } = useSectionTracker({
+    sectionId: 'cta-about',
+    sectionName: 'CTA About',
+    minReadTime: 3000,
+  });
 
   const stats = [
     { value: "+15", label: "Años de experiencia" },
@@ -63,15 +71,18 @@ export default function AboutPage() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-[#1F4FFF]/5 rounded-full blur-[120px]" />
         </div>
 
-        <section ref={sectionRef} className="relative mx-auto max-w-6xl px-6 py-20 md:py-32">
+        <section className="relative mx-auto max-w-6xl px-6 py-20 md:py-32">
           <VisitTracker pageName="about" />
 
           {/* HERO: Enfoque en desarrollo de software en general */}
           <motion.div
+            // ✅ SOLUCIÓN: Aserción de tipo para coincidir con HTMLDivElement
+            ref={heroRef as React.RefObject<HTMLDivElement>}
             className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-24"
             variants={staggerContainer}
             initial="hidden"
-            animate={isVisible ? "visible" : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
           >
             <div className="space-y-8">
               <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 rounded-full border border-[#243049] bg-[#121B2A] px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-[#7C9BFF]">
@@ -141,6 +152,8 @@ export default function AboutPage() {
 
           {/* METODOLOGÍA: Enfoque en el proceso de desarrollo */}
           <motion.div
+            // ✅ SOLUCIÓN: Aserción de tipo para coincidir con HTMLDivElement
+            ref={metodologiaRef as React.RefObject<HTMLDivElement>}
             id="metodologia"
             className="mb-24"
             initial={{ opacity: 0, y: 20 }}
@@ -216,6 +229,8 @@ export default function AboutPage() {
 
           {/* CTA FINAL: Enfocado en iniciar el desarrollo */}
           <motion.div
+            // ✅ SOLUCIÓN: Aserción de tipo para coincidir con HTMLDivElement
+            ref={ctaRef as React.RefObject<HTMLDivElement>}
             className="rounded-2xl border border-[#243049] bg-[#121B2A] p-8 md:p-12 text-center"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

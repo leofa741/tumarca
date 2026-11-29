@@ -3,12 +3,23 @@
 import { Mail, MessageSquare, Clock, ArrowRight } from 'lucide-react';
 import FormContact from './FormContact';
 import VisitTracker from '@/app/(marketing)/components/VisitTracker';
+import { useSectionTracker } from '@/app/(marketing)/components/useSectionTracker'; // <-- Reintegrado
 
 export default function ContactSection() {
+  // Tracker para medir el engagement en la sección principal de contacto
+  const { ref: contactSectionRef } = useSectionTracker({
+    sectionId: 'contacto-principal',
+    sectionName: 'Sección de Contacto',
+    minReadTime: 3000,
+  });
+
   return (
     // 1. 'overflow-x-hidden' y 'w-full' evitan que cualquier elemento hijo genere scroll horizontal
     // 2. 'px-4' en móvil da más espacio lateral que 'px-6' en pantallas pequeñas
-    <section className="relative w-full overflow-x-hidden bg-[#0B111B] px-4 py-20 md:px-6 md:py-28">
+    <section 
+      ref={contactSectionRef} // <-- Ref del tracker aplicada aquí
+      className="relative w-full overflow-x-hidden bg-[#0B111B] px-4 py-20 md:px-6 md:py-28"
+    >
       
       {/* 3. Luz de fondo reducida en móvil: evita glitches de renderizado y scroll fantasma en iOS/Android */}
       <div className="absolute top-1/2 left-1/2 -z-10 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1F4FFF]/5 blur-[80px] md:h-[600px] md:w-[600px] md:blur-[120px]" />
@@ -20,7 +31,7 @@ export default function ContactSection() {
         
         {/* Encabezado de la sección */}
         <div className="mb-12 text-center md:mb-16">
-          <h1 className="text-3xl font-bold tracking-tight text-[#E8EDF5] [font-family:var(--font-display)] md:text-5xl lg:text-6xl">
+          <h1 className="text-3xl font-bold tracking-tight text-[#E8EDF5] [font-family:var(--font-playfair)] md:text-5xl lg:text-6xl">
             Estamos listos para <span className="text-[#7C9BFF]">escucharte</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#A5B1C4] md:text-lg">
@@ -40,7 +51,6 @@ export default function ContactSection() {
               <Mail size={24} />
             </div>
             <h3 className="text-base font-semibold text-[#E8EDF5]">Envianos un mail</h3>
-            {/* 'break-all' previene que un texto largo rompa el ancho en móviles */}
             <p className="mt-2 text-sm text-[#A5B1C4] break-all">hola@tumarca.ar</p>
           </a>
 
@@ -72,14 +82,13 @@ export default function ContactSection() {
         </div>
 
         {/* Contenedor del Formulario */}
-        {/* 4. 'overflow-hidden' y 'w-full' blindan el contenedor por si el formulario interno tiene algo ancho */}
         <div className="mt-12 w-full overflow-hidden rounded-2xl border border-[#243049] bg-[#121B2A] p-5 md:mt-16 md:p-10">
           <div className="mb-6 flex items-start gap-4 border-b border-[#243049] pb-6 md:mb-8">
             <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1F4FFF]/10 text-[#7C9BFF] md:flex">
               <ArrowRight size={20} />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-[#E8EDF5] [font-family:var(--font-display)]">
+              <h3 className="text-xl font-bold text-[#E8EDF5] [font-family:var(--font-playfair)]">
                 Preferís escribirnos por formulario?
               </h3>
               <p className="mt-1 text-sm text-[#A5B1C4] md:text-base">

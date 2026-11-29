@@ -1,14 +1,13 @@
 'use client';
 
-
 import { motion, useScroll, useTransform, useInView, Variants } from "framer-motion";
 import {
   ArrowRight, Sparkles, CheckCircle, TrendingUp, Shield, Zap,
   Brain, AlertTriangle, BarChart3, MessageSquare, Users, Rocket
 } from "lucide-react";
-import { useRef, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import VisitTracker from '@/app/(marketing)/components/VisitTracker';
-
+import { useSectionTracker } from '@/app/(marketing)/components/useSectionTracker';
 
 // Animaciones reutilizables
 const fadeInUp: Variants = {
@@ -92,13 +91,24 @@ export default function MLForBusinessPage() {
   const yBackground = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
   const [activeStep, setActiveStep] = useState(0);
 
-  const heroRef = useRef<HTMLElement>(null);
-  const storytellingRef = useRef<HTMLElement>(null);
-  const benefitsRef = useRef<HTMLElement>(null);
+  // =========================================================================
+  // TRACKERS DE SECCIÓN (Reutilizados también para las animaciones de framer-motion)
+  // =========================================================================
+  const { ref: heroRef } = useSectionTracker({ sectionId: 'hero-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
+  const { ref: storytellingRef } = useSectionTracker({ sectionId: 'storytelling-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
+  const { ref: benefitsRef } = useSectionTracker({ sectionId: 'benefits-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
+  const { ref: errorsRef } = useSectionTracker({ sectionId: 'errores-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
+  const { ref: processRef } = useSectionTracker({ sectionId: 'proceso-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
+  const { ref: socialProofRef } = useSectionTracker({ sectionId: 'prueba-social-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
+  const { ref: platformRef } = useSectionTracker({ sectionId: 'plataforma-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
+  const { ref: sectorsRef } = useSectionTracker({ sectionId: 'sectores-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
+  const { ref: guaranteeRef } = useSectionTracker({ sectionId: 'garantia-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
+  const { ref: ctaRef } = useSectionTracker({ sectionId: 'cta-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
 
-  const isHeroInView = useInView(heroRef, { once: true, margin: "-100px" });
-  const isStorytellingInView = useInView(storytellingRef, { once: true });
-  const isBenefitsInView = useInView(benefitsRef, { once: true });
+  // Reutilizamos las refs del tracker para las animaciones de entrada
+  const isHeroInView = useInView(heroRef as any, { once: true, margin: "-100px" });
+  const isStorytellingInView = useInView(storytellingRef as any, { once: true });
+  const isBenefitsInView = useInView(benefitsRef as any, { once: true });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -374,7 +384,7 @@ export default function MLForBusinessPage() {
       </section>
 
       {/* ERRORES COMUNES */}
-      <section className="relative container mx-auto px-6 py-16 mb-24">
+      <section ref={errorsRef} className="relative container mx-auto px-6 py-16 mb-24">
         <motion.div 
           className="max-w-5xl mx-auto bg-gradient-to-br from-red-900/20 to-gray-900 rounded-3xl p-8 md:p-12 border border-red-500/20"
           initial={{ opacity: 0, y: 30 }}
@@ -423,7 +433,7 @@ export default function MLForBusinessPage() {
       </section>
 
       {/* PROCESO */}
-      <section id="proceso" className="relative container mx-auto px-6 py-16 mb-24">
+      <section id="proceso" ref={processRef} className="relative container mx-auto px-6 py-16 mb-24">
         <motion.h2 
           className="text-2xl md:text-4xl font-bold text-white text-center mb-16"
           initial={{ opacity: 0, y: 20 }}
@@ -487,7 +497,7 @@ export default function MLForBusinessPage() {
       </section>
 
       {/* PRUEBA SOCIAL + TESTIMONIO */}
-      <section className="relative container mx-auto px-6 py-16 mb-24">
+      <section ref={socialProofRef} className="relative container mx-auto px-6 py-16 mb-24">
         <motion.div 
           className="max-w-5xl mx-auto bg-gradient-to-br from-white/5 to-white/[0.02] rounded-3xl p-8 md:p-12 border border-white/10"
           initial={{ opacity: 0, y: 30 }}
@@ -569,7 +579,7 @@ export default function MLForBusinessPage() {
       </section>
 
       {/* PLATAFORMA WEB */}
-      <section className="relative container mx-auto px-6 py-16 mb-24">
+      <section ref={platformRef} className="relative container mx-auto px-6 py-16 mb-24">
         <motion.div 
           className="max-w-5xl mx-auto bg-gradient-to-br from-blue-900/30 to-teal-900/20 rounded-3xl p-8 md:p-12 border border-blue-500/30"
           initial={{ opacity: 0, y: 30 }}
@@ -671,7 +681,7 @@ export default function MLForBusinessPage() {
       </section>
 
       {/* SECTORES */}
-      <section className="relative container mx-auto px-6 py-12 mb-20">
+      <section ref={sectorsRef} className="relative container mx-auto px-6 py-12 mb-20">
         <motion.h2 
           className="text-2xl font-bold text-white text-center mb-8"
           initial={{ opacity: 0 }}
@@ -702,7 +712,7 @@ export default function MLForBusinessPage() {
       </section>
 
       {/* GARANTÍA */}
-      <section className="relative container mx-auto px-6 py-16 mb-20">
+      <section ref={guaranteeRef} className="relative container mx-auto px-6 py-16 mb-20">
         <motion.div 
           className="max-w-4xl mx-auto bg-gradient-to-br from-green-900/20 to-gray-900 rounded-3xl p-8 md:p-12 border border-green-500/20 text-center"
           initial={{ opacity: 0, y: 30 }}
@@ -739,7 +749,7 @@ export default function MLForBusinessPage() {
       </section>
 
       {/* CTA FINAL */}
-      <section className="relative container mx-auto px-6 py-20 mb-16">
+      <section ref={ctaRef} className="relative container mx-auto px-6 py-20 mb-16">
         <motion.div 
           className="max-w-4xl mx-auto text-center"
           initial={{ opacity: 0, y: 30 }}

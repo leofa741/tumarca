@@ -3,8 +3,10 @@
 import { Bricolage_Grotesque, Inter } from 'next/font/google';
 import { ArrowRight, MessageCircle, FileText, ClipboardList, Package, Wallet, Building2, Users, BarChart3, Check, ChevronDown, ShieldCheck, Zap, Layers, Play } from 'lucide-react';
 import SchemaMarkup from '../SchemaMarkup';
-import VisitTracker from '@/app/(marketing)/components/VisitTracker';
+
 import { trackClick } from '@/lib/trackClick';
+import { useSectionTracker } from '@/app/(marketing)/components/useSectionTracker';
+import VisitTracker from '@/app/(marketing)/components/VisitTracker';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display' });
 const body = Inter({ subsets: ['latin'], variable: '--font-body' });
@@ -68,39 +70,83 @@ const ledger = [
 ];
 
 export default function HomeContent() {
+    // =========================================================================
+    // TRACKERS DE SECCIÓN AVANZADOS (Con onEngagement para asegurar el registro)
+    // =========================================================================
+    const { ref: refHero } = useSectionTracker({ 
+        sectionId: 'home', 
+        sectionName: 'Inicio - Hero',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Hero'); }
+    });
+    const { ref: refEnfoque } = useSectionTracker({ 
+        sectionId: 'enfoque', 
+        sectionName: 'Inicio - Enfoque',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Enfoque'); }
+    });
+    const { ref: refSoluciones } = useSectionTracker({ 
+        sectionId: 'soluciones', 
+        sectionName: 'Inicio - Soluciones',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Soluciones'); }
+    });
+    const { ref: refProblemas } = useSectionTracker({ 
+        sectionId: 'problemas', 
+        sectionName: 'Inicio - Problemas',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Problemas'); }
+    });
+    const { ref: refCasos } = useSectionTracker({ 
+        sectionId: 'casos', 
+        sectionName: 'Inicio - Casos',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Casos'); }
+    });
+    const { ref: refModulos } = useSectionTracker({ 
+        sectionId: 'modulos', 
+        sectionName: 'Inicio - Módulos',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Módulos'); }
+    });
+    const { ref: refProceso } = useSectionTracker({ 
+        sectionId: 'proceso', 
+        sectionName: 'Inicio - Proceso',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Proceso'); }
+    });
+    const { ref: refFaqs } = useSectionTracker({ 
+        sectionId: 'faqs', 
+        sectionName: 'Inicio - FAQs',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - FAQs'); }
+    });
+    const { ref: refCta } = useSectionTracker({ 
+        sectionId: 'cta', 
+        sectionName: 'Inicio - CTA',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - CTA'); }
+    });
+
     return (
         <>
             <SchemaMarkup type="home" />
             
-            <main className={`${display.variable} ${body.variable} min-h-screen overflow-x-hidden bg-[#0B111B] text-[#E8EDF5] [font-family:var(--font-body)]`}>
-                <VisitTracker pageName="Home" />
-
+            {/* refHero en el main para capturar el inicio inmediatamente */}
+            <main ref={refHero} className={`${display.variable} ${body.variable} min-h-screen overflow-x-hidden bg-[#0B111B] text-[#E8EDF5] [font-family:var(--font-body)]`}>
+            
                 {/* ================================================================= */}
-                {/* HERO CON VIDEO DE FONDO: Impactante, limpio y optimizado */}
+                {/* HERO CON VIDEO DE FONDO */}
                 {/* ================================================================= */}
                 <section className="relative flex min-h-[90vh] w-full items-center justify-center overflow-hidden border-b border-[#243049]">
-                    
-                    {/* 1. Video de fondo (Reemplaza '/videos/hero-bg.mp4' con tu archivo real) */}
-                    {/* TIP: Usá un video de 5-10 segundos, sin sonido, comprimido en .mp4 o .webm (máx 2-3MB) */}
-                    <video
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="absolute inset-0 h-full w-full object-cover opacity-40"
-                    >
+                    <video autoPlay loop muted playsInline className="absolute inset-0 h-full w-full object-cover opacity-40">
                         <source src="/video/videoblocks-29331_cg_byhgow2kp_720__D.mp4" type="video/mp4" />
-                        {/* Fallback por si el video no carga: un gradiente animado */}
                         <div className="absolute inset-0 bg-[#0B111B]" />
                     </video>
 
-                    {/* 2. Overlay degradado: Garantiza que el texto sea 100% legible y se funda con el resto de la página */}
                     <div className="absolute inset-0 bg-gradient-to-b from-[#0B111B]/70 via-[#0B111B]/80 to-[#0B111B]" />
-                    
-                    {/* 3. Grilla tecnológica sutil (efecto "premium tech") */}
                     <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
 
-                    {/* 4. Contenido del Hero */}
                     <div className="relative z-10 mx-auto max-w-5xl px-6 text-center pt-20">
                         <br/>
                         <div className="inline-flex items-center gap-2 rounded-full border border-[#243049] bg-[#121B2A]/80 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-[#7C9BFF] backdrop-blur-sm mb-8">
@@ -110,6 +156,9 @@ export default function HomeContent() {
                             </span>
                             Desarrollo de Software & Soluciones Digitales
                         </div>
+    
+                {/* VisitTracker marca la entrada del visitante a la página apenas se monta */}
+                <VisitTracker pageName="Home" />
 
                         <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white [font-family:var(--font-display)] md:text-6xl lg:text-7xl">
                             Tecnología a medida que{' '}
@@ -143,14 +192,13 @@ export default function HomeContent() {
                         <br />
                     </div>
 
-                    {/* Indicador de scroll sutil */}
                     <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-[#8593A8]">
                         <ChevronDown size={24} />
                     </div>
                 </section>
 
                 {/* SECCIÓN: NUESTRO ENFOQUE */}
-                <section className="border-b border-[#243049] bg-[#121B2A] px-6 py-16">
+                <section ref={refEnfoque} className="border-b border-[#243049] bg-[#121B2A] px-6 py-16">
                     <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
                         {[
                             { icon: ShieldCheck, title: 'Control Total', desc: 'Tus datos no dependen de terceros ni de suscripciones mensuales a software genérico.' },
@@ -169,7 +217,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* DEMO / PRUEBA DE VALOR */}
-                <section id="soluciones" className="mx-auto max-w-5xl px-6 py-20">
+                <section id="soluciones" ref={refSoluciones} className="mx-auto max-w-5xl px-6 py-20">
                     <div className="mb-10 text-center md:text-left">
                         <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Así se ve el orden en tu operación</h2>
                         <p className="mt-3 text-[#A5B1C4]">Un ejemplo real de cómo un sistema a medida elimina la incertidumbre de los movimientos de stock.</p>
@@ -209,7 +257,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* PROBLEMAS QUE RESOLVEMOS */}
-                <section className="border-y border-[#243049] bg-[#121B2A] px-6 py-20">
+                <section ref={refProblemas} className="border-y border-[#243049] bg-[#121B2A] px-6 py-20">
                     <div className="mx-auto max-w-6xl">
                         <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">¿Tu operación se siente así?</h2>
                         <ul className="mt-8 grid gap-4 md:grid-cols-2">
@@ -229,7 +277,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* CASOS DE ÉXITO */}
-                <section id="casos" className="mx-auto max-w-6xl px-6 py-20">
+                <section id="casos" ref={refCasos} className="mx-auto max-w-6xl px-6 py-20">
                     <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Proyectos que ya están generando impacto</h2>
                     <div className="mt-10 grid gap-8 lg:grid-cols-2">
                         {cases.map((c) => (
@@ -253,7 +301,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* MÓDULOS DEL SISTEMA */}
-                <section id="modulos" className="bg-[#131D33] px-6 py-20 text-white">
+                <section id="modulos" ref={refModulos} className="bg-[#131D33] px-6 py-20 text-white">
                     <div className="mx-auto max-w-6xl">
                         <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Arquitectura modular</h2>
                         <p className="mt-4 max-w-2xl text-[#B8C3D4]">No pagás por funcionalidades que no usás. Empezamos con el núcleo y escalamos según tu necesidad.</p>
@@ -274,7 +322,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* PROCESO DE TRABAJO */}
-                <section id="proceso" className="mx-auto max-w-6xl px-6 py-20">
+                <section id="proceso" ref={refProceso} className="mx-auto max-w-6xl px-6 py-20">
                     <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Metodología de trabajo</h2>
                     <ol className="mt-10 grid gap-8 md:grid-cols-4">
                         {steps.map((s, i) => (
@@ -290,7 +338,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* PREGUNTAS FRECUENTES */}
-                <section className="border-t border-[#243049] bg-[#121B2A] px-6 py-20">
+                <section ref={refFaqs} className="border-t border-[#243049] bg-[#121B2A] px-6 py-20">
                     <div className="mx-auto max-w-3xl">
                         <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Preguntas frecuentes</h2>
                         <div className="mt-8 divide-y divide-[#1D2740] border-y border-[#1D2740]">
@@ -308,7 +356,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* CTA FINAL INSTITUCIONAL */}
-                <section id="cta" className="px-6 py-24">
+                <section id="cta" ref={refCta} className="px-6 py-24">
                     <div className="mx-auto max-w-3xl text-center">
                         <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-5xl">Hablemos sobre el futuro de tu operación</h2>
                         <p className="mt-5 text-lg text-[#A5B1C4]">La primera reunión de relevamiento es sin costo. Analizamos tu caso y te proponemos un camino claro.</p>

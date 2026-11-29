@@ -28,6 +28,15 @@ export default function TurismoAccessControlPage() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  // =========================================================================
+  // TRACKERS DE SECCIÓN (Todos los bloques principales de la landing)
+  // =========================================================================
+  const { ref: heroRef } = useSectionTracker({ sectionId: 'heroTurismo', sectionName: 'Turismo Acceso', minReadTime: 3000 });
+  const { ref: featuresRef } = useSectionTracker({ sectionId: 'caracteristicasTurismo', sectionName: 'Turismo Acceso', minReadTime: 3000 });
+  const { ref: comparisonRef } = useSectionTracker({ sectionId: 'comparacionTurismo', sectionName: 'Turismo Acceso', minReadTime: 3000 });
+  const { ref: faqRef } = useSectionTracker({ sectionId: 'faqTurismo', sectionName: 'Turismo Acceso', minReadTime: 3000 });
+  const { ref: ctaRef } = useSectionTracker({ sectionId: 'ctaTurismo', sectionName: 'Turismo Acceso', minReadTime: 3000 });
+
   const features = [
     {
       icon: <KeyRound className="w-6 h-6" />,
@@ -69,9 +78,6 @@ export default function TurismoAccessControlPage() {
       answer: "Podés desactivar esa tarjeta específica con un clic desde el panel. La puerta ya no responderá a ese tag, sin afectar al resto del sistema."
     }
   ];
-
-  const { ref: heroRef } = useSectionTracker({ sectionId: 'heroTurismo', sectionName: 'heroTurismo', minReadTime: 3000 });
-  const { ref: featuresRef } = useSectionTracker({ sectionId: 'caracteristicasTurismo', sectionName: 'caracteristicasTurismo', minReadTime: 3000 });
 
   return (
     <main className="min-h-screen bg-[#0B111B] text-[#E8EDF5] overflow-x-hidden">
@@ -116,8 +122,6 @@ export default function TurismoAccessControlPage() {
                 <Play size={18} className="text-[#7C9BFF]" /> Ver cómo funciona
               </button>
             </motion.div>
-
-        
           </motion.div>
 
           {/* Formulario de conversión limpio */}
@@ -173,7 +177,7 @@ export default function TurismoAccessControlPage() {
       </section>
 
       {/* COMPARACIÓN: Antes vs Después (Sin colores chillones) */}
-      <section className="relative mx-auto max-w-5xl px-6 py-20">
+      <section ref={comparisonRef} className="relative mx-auto max-w-5xl px-6 py-20">
         <div className="mb-12 text-center">
           <h2 className="text-3xl font-bold tracking-tight text-white [font-family:var(--font-playfair)] md:text-4xl">
             De la gestión manual a la <span className="text-[#7C9BFF]">automatización</span>
@@ -224,7 +228,7 @@ export default function TurismoAccessControlPage() {
       </section>
 
       {/* FAQ: Acordeón limpio y funcional */}
-      <section id="faq" className="relative border-y border-[#243049] bg-[#121B2A] px-6 py-20">
+      <section ref={faqRef} id="faq" className="relative border-y border-[#243049] bg-[#121B2A] px-6 py-20">
         <div className="mx-auto max-w-3xl">
           <div className="mb-12 text-center">
             <h2 className="text-3xl font-bold tracking-tight text-white [font-family:var(--font-playfair)] md:text-4xl">
@@ -257,7 +261,7 @@ export default function TurismoAccessControlPage() {
       </section>
 
       {/* CTA FINAL: Sobrio y directo */}
-      <section id="contacto" className="relative mx-auto max-w-4xl px-6 py-20">
+      <section ref={ctaRef} id="contacto" className="relative mx-auto max-w-4xl px-6 py-20">
         <div className="rounded-2xl border border-[#243049] bg-[#121B2A] p-8 md:p-12 text-center">
           <h2 className="text-3xl font-bold text-white [font-family:var(--font-playfair)] md:text-4xl mb-4">
             ¿Listo para modernizar tu propiedad?

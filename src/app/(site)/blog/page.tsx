@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { Playfair_Display, Inter } from 'next/font/google';
 import { BookOpen, PenTool, Zap, Target, ArrowRight, Clock } from 'lucide-react';
 import type { Metadata } from 'next';
+
 import posts from '@/lib/posts';
+import VisitTracker from '@/app/(marketing)/components/VisitTracker';
 import NewsletterCTA from '@/components/NewsletterCTA';
 import AplicacionesAMedida from '@/components/AplicacionesAMedida';
 import ServicioSEO from '@/components/ServicioSEO';
@@ -48,22 +50,28 @@ function getIcon(category: string) {
 }
 
 export default function BlogPage() {
+
+  
+
+
   return (
     <main className={`min-h-screen bg-[#0B111B] text-[#E8EDF5] overflow-x-hidden ${playfair.variable} ${inter.variable} [font-family:var(--font-inter)]`}>
+      <VisitTracker pageName="blog" />
       
-      {/* Fondo limpio: solo la luz ambiental superior consistente con el resto del sitio */}
+      {/* Fondo limpio: luz ambiental superior consistente con el resto del sitio */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-[#1F4FFF]/5 rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-6 py-20 md:py-28">
+      {/* px-4 en móvil para evitar desbordamientos en pantallas muy estrechas, md:px-6 para desktop */}
+      <div className="relative mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-28">
         
         {/* HERO: Directo al valor, sin frases de relleno */}
-        <div className="max-w-3xl mx-auto text-center mb-20">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white [font-family:var(--font-playfair)] mb-5">
+        <div className="max-w-3xl mx-auto text-center mb-16 md:mb-20">
+          <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-white [font-family:var(--font-playfair)] mb-4 md:mb-5">
             Recursos y <span className="text-[#7C9BFF]">Estrategia Digital</span>
           </h1>
-          <p className="text-lg text-[#A5B1C4] leading-relaxed">
+          <p className="text-base md:text-lg text-[#A5B1C4] leading-relaxed">
             Guías prácticas, tendencias y consejos sobre desarrollo web, diseño y crecimiento digital para escalar tu negocio con tecnología.
           </p>
         </div>
@@ -118,7 +126,7 @@ export default function BlogPage() {
         </div>
 
         {/* SECCIONES INFERIORES: Espaciado limpio */}
-        <div className="mt-24 space-y-24">
+        <div className="mt-20 md:mt-24 space-y-20 md:space-y-24">
           <NewsletterCTA />
           <ServicioSEO />
           <AplicacionesAMedida />
