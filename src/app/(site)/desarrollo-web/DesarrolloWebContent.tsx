@@ -57,13 +57,13 @@ export default function DesarrolloWebContent() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#243049] bg-[#121B2A] px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-[#7C9BFF] mb-8">
                     Desarrollo Web Estratégico
                 </div>
-                {/* 1. VisitTracker como PRIMER elemento absoluto para capturar la entrada inmediatamente */}
-                <VisitTracker pageName="desarrollo-web" />
 
                 <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white [font-family:var(--font-playfair)] mb-6 leading-[1.1]">
                     Tu sitio web no es un gasto.<br />
                     <span className="text-[#7C9BFF]">Es tu mejor vendedor.</span>
                 </h1>
+                {/* 1. VisitTracker como PRIMER elemento absoluto para capturar la entrada inmediatamente */}
+                <VisitTracker pageName="desarrollo-web" />
 
                 <p className="text-lg md:text-xl text-[#A5B1C4] max-w-3xl mx-auto mb-10 leading-relaxed">
                     Diseñamos y desarrollamos plataformas web rápidas, seguras y optimizadas para convertir visitas en clientes reales, sin depender de plantillas genéricas.
