@@ -339,7 +339,7 @@ export default function HomeContent() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackClick('mobile_cta_click', 'floating_cta', 'WhatsApp')}
-                    className="fixed inset-x-6 bottom-6 z-40 flex items-center justify-center gap-2 rounded-lg bg-[#1F4FFF] py-4 font-semibold text-white shadow-xl shadow-[#1F4FFF]/30 md:hidden"
+                    className="fixed inset-x-6 bottom-3 z-40 flex items-center justify-center gap-2 rounded-lg bg-[#1F4FFF] py-4 font-semibold text-white shadow-xl shadow-[#1F4FFF]/30 md:hidden"
                 >
                     <MessageCircle size={20} /> Consultar por WhatsApp
                 </a>
