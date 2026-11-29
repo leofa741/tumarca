@@ -6,16 +6,49 @@ import { useSectionTracker } from '@/app/(marketing)/components/useSectionTracke
 
 export default function DesarrolloWebContent() {
     // =========================================================================
-    // TRACKERS DE SECCIÓN
+    // TRACKERS DE SECCIÓN AVANZADOS (Con nombres únicos para el dashboard)
     // =========================================================================
-    const { ref: refHero } = useSectionTracker({ sectionId: 'hero', sectionName: 'Desarrollo Web' });
-    const { ref: refServicios } = useSectionTracker({ sectionId: 'servicios', sectionName: 'Desarrollo Web' });
-    const { ref: refEstandares } = useSectionTracker({ sectionId: 'estandares', sectionName: 'Desarrollo Web' });
-    const { ref: refProceso } = useSectionTracker({ sectionId: 'proceso', sectionName: 'Desarrollo Web' });
-    const { ref: refCta } = useSectionTracker({ sectionId: 'cta', sectionName: 'Desarrollo Web' });
+    const { ref: refHero } = useSectionTracker({ 
+        sectionId: 'hero-dw', 
+        sectionName: 'Desarrollo Web - Hero',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - Hero'); }
+    });
+    
+    const { ref: refServicios } = useSectionTracker({ 
+        sectionId: 'servicios-dw', 
+        sectionName: 'Desarrollo Web - Servicios',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - Servicios'); }
+    });
+    
+    const { ref: refEstandares } = useSectionTracker({ 
+        sectionId: 'estandares-dw', 
+        sectionName: 'Desarrollo Web - Estándares',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - Estándares'); }
+    });
+    
+    const { ref: refProceso } = useSectionTracker({ 
+        sectionId: 'proceso-dw', 
+        sectionName: 'Desarrollo Web - Proceso',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - Proceso'); }
+    });
+    
+    const { ref: refCta } = useSectionTracker({ 
+        sectionId: 'cta-dw', 
+        sectionName: 'Desarrollo Web - CTA',
+        minReadTime: 3000,
+        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - CTA'); }
+    });
 
     return (
         <main className="min-h-screen bg-[#0B111B] text-[#E8EDF5]">
+            
+            {/* 1. VisitTracker como PRIMER elemento absoluto para capturar la entrada inmediatamente */}
+            <VisitTracker pageName="desarrollo-web" />
+
             {/* Fondo ambiental sutil */}
             <div className="fixed inset-0 pointer-events-none">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-[#1F4FFF]/5 rounded-full blur-[120px]" />
@@ -23,8 +56,6 @@ export default function DesarrolloWebContent() {
 
             {/* HERO */}
             <section ref={refHero} className="relative mx-auto max-w-5xl px-6 py-20 md:py-32 text-center">
-                <VisitTracker pageName="desarrollo-web" />
-                
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#243049] bg-[#121B2A] px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-[#7C9BFF] mb-8">
                     Desarrollo Web Estratégico
                 </div>
