@@ -29,13 +29,42 @@ export default function TurismoAccessControlPage() {
   };
 
   // =========================================================================
-  // TRACKERS DE SECCIÓN (Todos los bloques principales de la landing)
+  // TRACKERS DE SECCIÓN (Con sectionName ÚNICO para que el dashboard los separe)
   // =========================================================================
-  const { ref: heroRef } = useSectionTracker({ sectionId: 'heroTurismo', sectionName: 'Turismo Acceso', minReadTime: 3000 });
-  const { ref: featuresRef } = useSectionTracker({ sectionId: 'caracteristicasTurismo', sectionName: 'Turismo Acceso', minReadTime: 3000 });
-  const { ref: comparisonRef } = useSectionTracker({ sectionId: 'comparacionTurismo', sectionName: 'Turismo Acceso', minReadTime: 3000 });
-  const { ref: faqRef } = useSectionTracker({ sectionId: 'faqTurismo', sectionName: 'Turismo Acceso', minReadTime: 3000 });
-  const { ref: ctaRef } = useSectionTracker({ sectionId: 'ctaTurismo', sectionName: 'Turismo Acceso', minReadTime: 3000 });
+  const { ref: heroRef } = useSectionTracker({ 
+    sectionId: 'heroTurismo', 
+    sectionName: 'Turismo - Hero', 
+    minReadTime: 4000, // Ajustado a 4s según tu dashboard
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: Turismo - Hero'); }
+  });
+  
+  const { ref: featuresRef } = useSectionTracker({ 
+    sectionId: 'caracteristicasTurismo', 
+    sectionName: 'Turismo - Características', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: Turismo - Características'); }
+  });
+  
+  const { ref: comparisonRef } = useSectionTracker({ 
+    sectionId: 'comparacionTurismo', 
+    sectionName: 'Turismo - Comparación', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: Turismo - Comparación'); }
+  });
+  
+  const { ref: faqRef } = useSectionTracker({ 
+    sectionId: 'faqTurismo', 
+    sectionName: 'Turismo - FAQ', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: Turismo - FAQ'); }
+  });
+  
+  const { ref: ctaRef } = useSectionTracker({ 
+    sectionId: 'ctaTurismo', 
+    sectionName: 'Turismo - CTA', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: Turismo - CTA'); }
+  });
 
   const features = [
     {
@@ -81,6 +110,7 @@ export default function TurismoAccessControlPage() {
 
   return (
     <main className="min-h-screen bg-[#0B111B] text-[#E8EDF5] overflow-x-hidden">
+      {/* VisitTracker como PRIMER elemento para capturar la entrada inmediatamente */}
       <VisitTracker pageName="sistema-control-acceso-turismo" />
 
       {/* Luz ambiental sutil superior (consistente con el resto del sitio) */}
