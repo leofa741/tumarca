@@ -636,7 +636,7 @@ export default function MLForBusinessPage() {
             >
               <h3 className="font-semibold text-xl mb-4 flex items-center gap-3 text-white">
                 <span className="w-8 h-8 rounded-lg bg-teal-500/20 flex items-center justify-center">🔔</span>
-                Alertas por correo o WhatsApp
+                Alertas por correo 
               </h3>
               <p className="text-gray-300 leading-relaxed mb-4">
                 Cuando algo requiere acción inmediata,{" "}
