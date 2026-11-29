@@ -964,7 +964,7 @@ const TurismoAccessControlPage = () => {
         </div>
       </section>
 
-      {/* Footer */}
+      {/* Footer
       <footer className="bg-black text-gray-400 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-gray-800">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-4 gap-10">
@@ -1029,7 +1029,7 @@ const TurismoAccessControlPage = () => {
             </div>
           </div>
         </div>
-      </footer>
+      </footer> */}
 
       {/* Floating CTA (mobile) */}
       <motion.button

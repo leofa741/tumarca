@@ -156,7 +156,7 @@ export default function ChatWidget() {
   const inputBg = darkMode ? 'bg-gray-700' : 'bg-white';
 
   return (
-    <div className="fixed bottom-20 right-4 z-100">
+    <div className="fixed bottom-10 right-3 z-100">
       {/* Botón flotante (chat cerrado) */}
       {!isOpen ? (
         <button

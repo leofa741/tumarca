@@ -6,8 +6,6 @@ import { Code2, Target, Lightbulb, Heart, Award, ArrowRight, Sparkles, CheckCirc
 import { motion, useScroll, useTransform, type Variants } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 
-import AplicacionesAMedida from '@/components/AplicacionesAMedida';
-import ServicioSEO from '@/components/ServicioSEO';
 import VisitTracker from '@/app/(marketing)/components/VisitTracker';
 import SchemaMarkup from '@/components/SchemaMarkup';
 
@@ -166,20 +164,7 @@ export default function AboutPage() {
               </a>
             </motion.div>
 
-            {/* Trust badges optimizados para GEO */}
-            <motion.div
-              variants={fadeInUp}
-              className="flex items-center gap-6 pt-6 text-sm text-gray-400"
-            >
-              <div className="flex -space-x-2">
-                {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 border-2 border-black flex items-center justify-center text-xs font-bold text-black">
-                    {i}
-                  </div>
-                ))}
-              </div>
-              <span>+50 empresas confían en nuestros sistemas</span>
-            </motion.div>
+       
           </div>
 
           {/* Imagen hero con efecto premium */}
@@ -414,9 +399,7 @@ export default function AboutPage() {
         </motion.div>
       </section>
 
-      {/* Componentes adicionales */}
-      <ServicioSEO />
-      <AplicacionesAMedida />
+     
 
       {/* Floating CTA para mobile (sticky bottom) */}
       <motion.div

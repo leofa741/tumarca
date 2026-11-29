@@ -20,6 +20,7 @@ const playfair = Playfair_Display({
   variable: "--font-playfair",
 });
 
+
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {

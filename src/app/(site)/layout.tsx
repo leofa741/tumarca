@@ -3,15 +3,13 @@ import Footer from "@/components/Footer";
 import { LoadingProvider } from "@/context/LoadingContext";
 import Loader from "@/components/Loader";
 import ChatWidget from "@/components/chatwidget/ChatWidget";
-import RedesFlotantes from "@/components/RedesFlotantes";
+
 import { Analytics } from "@vercel/analytics/next";
 import ScrollProgressBar from "@/components/scroolprogress/ScrollProgressBar";
 import OnlineVisitors from "@/components/onlinevisitors/OnlineVisitors";
 import { Metadata } from "next";
 import AnalyticsTracker from "@/components/analytics/AnalyticsTracker";
 import ClientOnly from "@/components/ClientOnly";
-import ChatRgaWidget from "@/components/chat-widget";
-
 
 
 
@@ -146,11 +144,10 @@ export default function SiteLayout({
           <AnalyticsTracker />
           <OnlineVisitors />
           <ChatWidget />
-          <ChatRgaWidget />
+       
           <Analytics />
         </main>
 
-        <RedesFlotantes />
         <Footer />
       </LoadingProvider>
     </>

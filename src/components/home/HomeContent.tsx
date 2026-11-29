@@ -1,672 +1,277 @@
 'use client';
 
-import { Playfair_Display, Inter } from 'next/font/google';
-import { motion, useScroll, useTransform, AnimatePresence, Variants } from 'framer-motion';
-import { ArrowRight, Sparkles, CheckCircle, Star, Zap, Shield, TrendingUp, X, Gift } from 'lucide-react';
-import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
-
-// Tus componentes existentes
-import ImageAccordion from '@/components/ImagenAcordeon';
-import ValorDestacado from '@/components/ValorDestacado';
-import AplicacionesAMedida from '@/components/AplicacionesAMedida';
-import ServicioSEO from '@/components/ServicioSEO';
-import AplicacionesIA from '@/components/AplicacionesIA';
-
-import ScrollProgressBar from '@/components/scroolprogress/ScrollProgressBar';
-import { useSectionTracker } from '@/app/(marketing)/components/useSectionTracker';
-import VisitTracker from '@/app/(marketing)/components/VisitTracker';
-import SistemaSection from '../sistemaaction/SistemaSection';
-import PricingSection from '../pricingsection/PricingSection';
-import BrandFullPackSection from '../branding/BrandSystemSection';
-import AudiobookPremiumSection from '../audiolibrossection/AudioLibrosSection';
-import AudioPlayer from '../audioplayer/AudioPlayer';
+import { Bricolage_Grotesque, Inter } from 'next/font/google';
+import { ArrowRight, MessageCircle, FileText, ClipboardList, Package, Wallet, Building2, Users, BarChart3, Check, ChevronDown, ShieldCheck, Zap, Layers } from 'lucide-react';
 import SchemaMarkup from '../SchemaMarkup';
+import VisitTracker from '@/app/(marketing)/components/VisitTracker';
 import { trackClick } from '@/lib/trackClick';
+import { CompanyHero } from '../headerpage/HeaderPage';
 
-const playfair = Playfair_Display({
-    subsets: ['latin'],
-    weight: ['400', '600', '700'],
-    variable: '--font-playfair',
-});
 
-const inter = Inter({
-    subsets: ['latin'],
-    variable: '--font-inter',
-});
+const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display' });
+const body = Inter({ subsets: ['latin'], variable: '--font-body' });
 
-// ===== OPTIMIZACIÓN: Detectar móvil y prefers-reduced-motion =====
-function usePerformancePrefs() {
-    const [isMobile, setIsMobile] = useState(false);
-    const [reducedMotion, setReducedMotion] = useState(false);
+const WA = (msg: string) => `https://wa.me/5491141461312?text=${encodeURIComponent(msg)}`;
 
-    useEffect(() => {
-        // Detectar móvil
-        const checkMobile = () => setIsMobile(window.innerWidth < 768);
-        checkMobile();
-        window.addEventListener('resize', checkMobile);
+// ---------- CONTENIDO ----------
+const problems = [
+    'Presupuestos en Excel que cada uno copia y modifica a su manera.',
+    'Pedidos que se pierden entre chats de WhatsApp y correos electrónicos.',
+    'Stock que "no cierra" y nadie sabe con certeza quién movió qué.',
+    'Pagos anotados en cuadernos o planillas que no se cruzan con el banco.',
+];
 
-        // Detectar prefers-reduced-motion
-        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-        setReducedMotion(mediaQuery.matches);
-        const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-        mediaQuery.addEventListener('change', handler);
+const cases = [
+    {
+        name: 'E-commerce con sistema de gestión unificado',
+        problem: 'La tienda vendía online, pero la operación interna seguía siendo manual y fragmentada.',
+        built: 'Un panel de control centralizado que unifica la tienda con la operación diaria.',
+        features: ['Presupuestos que se convierten en pedidos con un clic', 'Control de stock con bitácora de auditoría', 'Seguimiento de estados de pago en tiempo real'],
+        icon: Package,
+    },
+    {
+        name: 'Plataforma de gestión para inmobiliarias',
+        problem: 'Propiedades, consultas y seguimiento de clientes repartidos en múltiples herramientas.',
+        built: 'Un sistema propio para gestionar la cartera y la relación con cada cliente de forma profesional.',
+        features: ['Cartera de propiedades centralizada', 'Registro de consultas y seguimiento por cliente', 'Panel de gestión y métricas para el equipo'],
+        icon: Building2,
+    },
+];
 
-        return () => {
-            window.removeEventListener('resize', checkMobile);
-            mediaQuery.removeEventListener('change', handler);
-        };
-    }, []);
+const modules = [
+    { t: 'Presupuestos', d: 'Creación rápida, envío profesional y conversión directa a pedido.', i: FileText },
+    { t: 'Pedidos', d: 'Trazabilidad completa: estado, responsable e historial de cambios.', i: ClipboardList },
+    { t: 'Stock', d: 'Existencias en tiempo real con bitácora de cada movimiento.', i: Package },
+    { t: 'Finanzas', d: 'Cobros, saldos pendientes y cuentas corrientes por cliente.', i: Wallet },
+    { t: 'CRM Básico', d: 'Registro de quién consultó, qué se le ofreció y cuándo seguir.', i: Users },
+    { t: 'Reportes', d: 'Métricas de ventas, stock y cobranzas sin armar planillas a mano.', i: BarChart3 },
+];
 
-    return { isMobile, reducedMotion };
-}
+const steps = [
+    { t: 'Relevamiento', d: 'Analizamos tu flujo de trabajo actual. Sin costo y sin compromiso.' },
+    { t: 'Prototipado', d: 'Validás las pantallas y la lógica antes de que se escriba una línea de código.' },
+    { t: 'Desarrollo Ágil', d: 'Entregas por etapas para que empieces a obtener valor desde el primer mes.' },
+    { t: 'Soporte Continuo', d: 'Mantenimiento, backups y evolución del sistema según tu crecimiento.' },
+];
 
-// ===== OPTIMIZACIÓN: Animaciones simplificadas para móvil =====
-const createAnimations = (reducedMotion: boolean) => ({
-    fadeInUp: {
-        hidden: { opacity: 0, y: reducedMotion ? 0 : 40 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: reducedMotion ? 0.3 : 0.6, ease: "easeOut" }
-        }
-    } as Variants,
+const faqs = [
+    { q: '¿El sistema y los datos son de mi propiedad?', a: 'Absolutamente sí. Se construye para tu negocio y la base de datos es 100% tuya.' },
+    { q: '¿Cuánto tiempo toma el desarrollo?', a: 'Depende del alcance. Gracias a nuestro enfoque por etapas, una primera versión usable suele estar lista en semanas, no en meses.' },
+    { q: '¿Se puede integrar con mi web o tienda actual?', a: 'Sí. Diseñamos APIs y conexiones para que el nuevo sistema hable con las herramientas que ya utilizás.' },
+    { q: '¿Cuánto cuesta?', a: 'Cada proyecto es único. Tras una breve reunión de relevamiento, te enviamos una propuesta detallada y cerrada, sin costos ocultos.' },
+];
 
-    staggerContainer: {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: reducedMotion ? 0 : 0.12,
-                delayChildren: reducedMotion ? 0 : 0.3
-            }
-        }
-    } as Variants,
-
-    scaleIn: {
-        hidden: { scale: reducedMotion ? 1 : 0.95, opacity: 0 },
-        visible: {
-            scale: 1,
-            opacity: 1,
-            transition: { duration: reducedMotion ? 0.2 : 0.5 }
-        }
-    } as Variants,
-});
+const ledger = [
+    ['10:42', 'Ingreso', 'Remera lisa M × 40', '+40'],
+    ['11:15', 'Pedido #0182', 'Remera lisa M × 6', '−6'],
+    ['11:15', 'Pedido #0182', 'Gorra negra × 2', '−2'],
+    ['12:03', 'Ajuste', 'Gorra negra (inventario)', '−1'],
+    ['13:20', 'Pedido #0183', 'Remera lisa M × 10', '−10'],
+];
 
 export default function HomeContent() {
-    const { isMobile, reducedMotion } = usePerformancePrefs();
-    const animations = useMemo(() => createAnimations(reducedMotion), [reducedMotion]);
-
-    // ===== OPTIMIZACIÓN: useScroll se llama siempre (no admite prop disabled) =====
-    const scrollData = useScroll();
-    const yBackground = useTransform(scrollData.scrollYProgress, [0, 1], ["0%", "25%"]);
-
-    const [activeSection, setActiveSection] = useState('hero');
-
-    const { ref: sistemaRef } = useSectionTracker({
-        sectionId: 'sistema-home',
-        sectionName: 'sistema-home',
-        minReadTime: 3000,
-        onEngagement: (data) => {
-            if (data.eventType === 'read') {
-                console.log('🎯 Usuario leyó sistema-home');
-            }
-        },
-    });
-
-    const [showPopup, setShowPopup] = useState(false);
-    const [submitted, setSubmitted] = useState(false);
-    const [email, setEmail] = useState('');
-
-    const { ref: serviciosRef } = useSectionTracker({
-        sectionId: 'servis-Home',
-        sectionName: 'servis-Home',
-        minReadTime: 3000,
-        onEngagement: (data) => {
-            if (data.eventType === 'read') {
-                console.log('🎯 Usuario leyó serviciosHome');
-            }
-        },
-    });
-
-    // Popup de salida
-    useEffect(() => {
-        const handleMouseLeave = (e: MouseEvent) => {
-            if (e.clientY < 10 && !showPopup && !submitted) {
-                setShowPopup(true);
-            }
-        };
-        document.addEventListener('mouseleave', handleMouseLeave);
-        return () => document.removeEventListener('mouseleave', handleMouseLeave);
-    }, [showPopup, submitted]);
-
-    const handleEmailSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (email) {
-            setSubmitted(true);
-            setTimeout(() => {
-                window.open(`https://wa.me/5491141461312?text=Hola,%20quiero%20una%20demo%20del%20asistente%20IA.%20Mi%20email%20es%20${email}`, '_blank');
-            }, 1500);
-        }
-    };
-
-    // ===== OPTIMIZACIÓN: Scroll listener throttled para móvil =====
-    useEffect(() => {
-        if (isMobile || reducedMotion) return;
-
-        let ticking = false;
-        const handleScroll = () => {
-            if (!ticking) {
-                requestAnimationFrame(() => {
-                    const sections = ['hero', 'servis-Home', 'portfolio', 'cta'];
-                    const scrollPosition = window.scrollY + 200;
-
-                    for (const section of sections) {
-                        const element = document.getElementById(section);
-                        if (element) {
-                            const { offsetTop, offsetHeight } = element;
-                            if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-                                setActiveSection(section);
-                                break;
-                            }
-                        }
-                    }
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        };
-
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, [isMobile, reducedMotion]);
-
-    // ===== OPTIMIZACIÓN: Datos memoizados =====
-    const services = useMemo(() => [
-        {
-            titulo: "Identidad Corporativa Estratégica",
-            descripcion: "Construimos sistemas de marca que transmiten autoridad y diferenciación en mercados competitivos. Logo, paleta cromática, tipografía y brand guidelines listos para escalar.",
-            imagenSrc: "/d-marca.png",
-            alt: "Identidad Corporativa Estratégica",
-            icon: Sparkles,
-            gradient: "from-amber-500/20 to-orange-500/20",
-            delay: 0.4
-        },
-        {
-            titulo: "Plataformas Digitales de Alto Rendimiento",
-            descripcion: "Diseñamos y desarrollamos sitios corporativos, e-commerce y aplicaciones web diseñadas para convertir. Tecnología de vanguardia con arquitectura escalable y panel de autogestión.",
-            imagenSrc: "/desarrollo.png",
-            alt: "Plataformas Digitales de Alto Rendimiento",
-            icon: Zap,
-            gradient: "from-purple-500/20 to-pink-500/20",
-            delay: 0.5
-        },
-        {
-            titulo: "Posicionamiento Orgánico y Adquisición",
-            descripcion: "Estrategias de SEO técnico y de contenidos para que tu empresa sea encontrada por los clientes correctos, en el momento exacto de su decisión de compra.",
-            imagenSrc: "/seo.png",
-            alt: "Posicionamiento Orgánico y Adquisición",
-            icon: TrendingUp,
-            gradient: "from-cyan-500/20 to-blue-500/20",
-            delay: 0.6
-        },
-        {
-            titulo: "Soporte Ejecutivo y Continuidad Operativa",
-            descripcion: "Mantenimiento proactivo, seguridad, backups y actualizaciones bajo SLA. Tu infraestructura digital siempre operativa, protegida y evolucionando.",
-            imagenSrc: "/soporte-1.png",
-            alt: "Soporte Ejecutivo y Continuidad Operativa",
-            icon: Shield,
-            gradient: "from-emerald-500/20 to-teal-500/20",
-            delay: 0.7
-        },
-        {
-            titulo: "Consultoría Estratégica Digital",
-            descripcion: "Diagnóstico, planificación y acompañamiento ejecutivo para construir, optimizar o redefinir tu presencia digital con decisiones basadas en datos y resultados.",
-            imagenSrc: "/consultoria.png",
-            alt: "Consultoría Estratégica Digital",
-            icon: Star,
-            gradient: "from-rose-500/20 to-red-500/20",
-            delay: 0.8
-        }
-    ], []);
-
-    // ===== OPTIMIZACIÓN: Background simplificado para móvil =====
-    const BackgroundEffects = useCallback(() => {
-        if (reducedMotion) {
-            return (
-                <div className="fixed inset-0 pointer-events-none">
-                    <div className="absolute inset-0 bg-gradient-to-b from-gray-950 via-gray-900 to-black" />
-                </div>
-            );
-        }
-
-        if (isMobile) {
-            return (
-                <div className="fixed inset-0 pointer-events-none">
-                    <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-amber-500/5 rounded-full blur-3xl" />
-                    <div className="absolute bottom-0 right-1/4 w-[300px] h-[300px] bg-purple-500/5 rounded-full blur-3xl" />
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amber-900/5 via-transparent to-transparent" />
-                </div>
-            );
-        }
-
-        return (
-            <div className="fixed inset-0 pointer-events-none">
-                <motion.div
-                    style={{ y: yBackground }}
-                    className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-3xl"
-                />
-                <motion.div
-                    style={{ y: useTransform(scrollData.scrollYProgress, [0, 1], ["0%", "40%"]) }}
-                    className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-3xl"
-                />
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amber-900/10 via-transparent to-transparent" />
-            </div>
-        );
-    }, [isMobile, reducedMotion, yBackground, scrollData.scrollYProgress]);
-
     return (
         <>
             <SchemaMarkup type="home" />
-            <main className={`min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-black text-white overflow-x-hidden ${playfair.variable} ${inter.className}`}>
-                {/* ==========================================
-                      POPUP DE SALIDA (Exit Intent)
-                  ========================================== */}
-                {showPopup && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-                        <div className="bg-slate-900 border border-slate-700 rounded-2xl p-8 max-w-md mx-4 relative shadow-2xl">
-                            <button
-                                onClick={() => setShowPopup(false)}
-                                className="absolute top-4 right-4 text-slate-500 hover:text-white transition-colors"
-                            >
-                                <X className="w-5 h-5" />
-                            </button>
-                            <div className="text-center">
-                                <div className="w-16 h-16 bg-indigo-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                                    <Gift className="w-8 h-8 text-indigo-400" />
+            <CompanyHero /> {/* <-- Presentación corporativa de la empresa */}
+            
+            <main className={`${display.variable} ${body.variable} min-h-screen overflow-x-hidden bg-[#0B111B] text-[#E8EDF5] [font-family:var(--font-body)]`}>
+                <VisitTracker pageName="Home" />
+
+                {/* SECCIÓN: NUESTRO ENFOQUE (Transición de la empresa al producto) */}
+                <section className="border-b border-[#243049] bg-[#121B2A] px-6 py-16">
+                    <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
+                        {[
+                            { icon: ShieldCheck, title: 'Control Total', desc: 'Tus datos no dependen de terceros ni de suscripciones mensuales a software genérico.' },
+                            { icon: Zap, title: 'Eficiencia Operativa', desc: 'Automatizamos las tareas repetitivas para que tu equipo se enfoque en vender y crecer.' },
+                            { icon: Layers, title: 'Escalabilidad', desc: 'Arquitectura modular: empezás con lo esencial y sumás funcionalidades a medida que crecés.' }
+                        ].map((item, i) => (
+                            <div key={i} className="flex flex-col items-center text-center md:items-start md:text-left">
+                                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#1F4FFF]/10 text-[#7C9BFF]">
+                                    <item.icon size={24} />
                                 </div>
-                                <h3 className="text-2xl font-bold text-white mb-2">¡Esperá un momento!</h3>
-                                <p className="text-slate-400 mb-6">
-                                    Dejá tu email y agendá una llamada con un asesor para una demo personalizada.
-                                </p>
-                                <form onSubmit={handleEmailSubmit} className="space-y-3">
-                                    <input
-                                        type="email"
-                                        placeholder="tu@email.com"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
-                                        className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
-                                        required
-                                    />
-                                    <button
-                                        type="submit"
-                                        className="w-full px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition-all"
-                                    >
-                                        {submitted ? '¡Enviado! Redirigiendo...' : 'Agendar Demo'}
-                                    </button>
-                                </form>
-                                <p className="text-xs text-slate-600 mt-4">
-                                    Sin spam. Podés darte de baja cuando quieras.
-                                </p>
+                                <h3 className="text-lg font-bold text-white [font-family:var(--font-display)]">{item.title}</h3>
+                                <p className="mt-2 text-sm leading-relaxed text-[#A5B1C4]">{item.desc}</p>
                             </div>
-                        </div>
-                    </div>
-                )}
-                <BackgroundEffects />
-
-                {/* Scroll Progress Bar - solo desktop */}
-                {!isMobile && !reducedMotion && (
-                    <ScrollProgressBar
-                        gradient="from-amber-400 to-amber-600"
-                        opacity={1}
-                        className="shadow-lg shadow-amber-500/30 z-50"
-                    />
-                )}
-
-                {/* Navigation Dots - solo desktop */}
-                {!isMobile && !reducedMotion && (
-                    <nav className="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-3">
-                        {['hero', 'servis-Home', 'portfolio', 'cta'].map((section) => (
-                            <a
-                                key={section}
-                                href={`#${section}`}
-                                className={`group relative w-3 h-3 rounded-full transition-all duration-300 ${activeSection === section ? 'bg-amber-400 scale-125' : 'bg-white/20 hover:bg-white/40'
-                                    }`}
-                            >
-                                <span className="absolute right-6 top-1/2 -translate-y-1/2 px-3 py-1 bg-gray-800/90 backdrop-blur-sm rounded-lg text-xs text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10">
-                                    {section === 'hero' ? 'Inicio' : section === 'servis-Home' ? 'Servicios' : section === 'portfolio' ? 'Portafolio' : 'Contacto'}
-                                </span>
-                            </a>
                         ))}
-                    </nav>
-                )}
+                    </div>
+                </section>
 
-                {/* HERO SECTION */}
-                <section id="hero" className="relative min-h-screen flex items-center justify-center px-6 pt-20">
-
-                    {/* Glow effect simplificado para móvil */}
-                    {!reducedMotion && (
-                        <div className="absolute inset-0 overflow-hidden">
-                            <div className={`absolute top-1/4 left-1/2 -translate-x-1/2 ${isMobile ? 'w-[400px] h-[400px]' : 'w-[800px] h-[800px]'} bg-gradient-to-r from-amber-500/20 to-purple-500/20 rounded-full blur-3xl ${reducedMotion ? '' : 'animate-pulse'}`} />
+                {/* DEMO / PRUEBA DE VALOR */}
+                <section id="soluciones" className="mx-auto max-w-5xl px-6 py-20">
+                    <div className="mb-10 text-center md:text-left">
+                        <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Así se ve el orden en tu operación</h2>
+                        <p className="mt-3 text-[#A5B1C4]">Un ejemplo real de cómo un sistema a medida elimina la incertidumbre de los movimientos de stock.</p>
+                    </div>
+                    
+                    <figure aria-label="Ejemplo de bitácora de stock" className="rounded-2xl border border-[#243049] bg-[#121B2A] p-6 shadow-2xl shadow-black/40 md:p-8">
+                        <figcaption className="mb-6 flex items-baseline justify-between border-b border-[#1D2740] pb-4">
+                            <div className="flex items-center gap-3">
+                                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1F4FFF]/20 text-[#7C9BFF]">
+                                    <Package size={18} />
+                                </div>
+                                <span className="font-semibold text-white">Bitácora de auditoría</span>
+                            </div>
+                            <span className="text-xs font-medium uppercase tracking-wider text-[#8593A8]">Vista del sistema</span>
+                        </figcaption>
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left text-sm">
+                                <tbody>
+                                    {ledger.map(([when, kind, item, qty], idx) => (
+                                        <tr key={idx} className="border-t border-[#1D2740] transition-colors hover:bg-[#1F4FFF]/5">
+                                            <td className="py-3 pr-4 text-[#8593A8] font-mono text-xs">{when}</td>
+                                            <td className="py-3 pr-4 font-medium text-[#E8EDF5]">{kind}</td>
+                                            <td className="hidden py-3 pr-4 text-[#A5B1C4] sm:table-cell">{item}</td>
+                                            <td className={`py-3 text-right font-bold tabular-nums ${qty.startsWith('+') ? 'text-[#3DD598]' : 'text-[#E8EDF5]'}`}>
+                                                {qty}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
                         </div>
-                    )}
-
-                    <div className="relative z-10 max-w-5xl mx-auto text-center">
-                        <VisitTracker pageName="Home" />
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-500/10 border border-amber-500/30 rounded-full mb-8"
-                        >
-                            <Sparkles className="text-amber-400" size={18} />
-                            <span className="text-amber-300 text-sm font-medium">
-                                Socios estratégicos de +50 marcas desde 2015
-                            </span>
-                        </motion.div>
-
-                        <motion.h1
-                            initial={{ opacity: 0, y: 40 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: reducedMotion ? 0.3 : 0.8, delay: reducedMotion ? 0 : 0.2 }}
-                            className="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-8"
-                        >
-                            Crecimiento predecible
-                            <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500">
-                                para marcas ambiciosas
-                            </span>
-                        </motion.h1>
-
-                        <motion.p
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: reducedMotion ? 0.3 : 0.8, delay: reducedMotion ? 0 : 0.4 }}
-                            className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
-                        >
-                            Diseñamos, construimos y optimizamos tu ecosistema digital:
-                            web estratégica, campañas de adquisición y flujos comerciales
-                            para que tu empresa genere oportunidades todos los días,
-                            sin depender de algoritmos ni tendencias.
-                        </motion.p>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: reducedMotion ? 0.3 : 0.8, delay: reducedMotion ? 0 : 0.6 }}
-                            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-                        >
-                            <a
-                                href="/contact"
-                                onClick={() => trackClick('contact_request', 'hero', 'Solicitar propuesta estratégica')}
-                                className="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-amber-400 to-amber-600 text-black font-bold text-lg rounded-2xl hover:shadow-2xl hover:shadow-amber-500/40 transition-all duration-300 hover:-translate-y-1"
-                            >
-                                Solicitar propuesta estratégica
-                                <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
-                            </a>
-
-                            <a
-                                href="#servis-Home"
-                                onClick={() => trackClick('services_view', 'hero', 'Conocer nuestros servicios')}
-                                className="inline-flex items-center gap-2 px-6 py-4 border border-white/20 rounded-2xl text-white/90 hover:bg-white/5 transition-all duration-300"
-                            >
-                                Conocer nuestros servicios
-                            </a>
-                        </motion.div>
-
-                        {/* Trust badges */}
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: reducedMotion ? 0 : 0.8 }}
-                            className="mt-16 flex flex-wrap items-center justify-center gap-6 text-sm text-gray-400"
-                        >
-                            <div className="flex items-center gap-2">
-                                <CheckCircle className="text-green-400" size={16} />
-                                <span>Implementación ágil</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <CheckCircle className="text-green-400" size={16} />
-                                <span>Soporte ejecutivo dedicado</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <CheckCircle className="text-green-400" size={16} />
-                                <span>Soluciones a medida</span>
-                            </div>
-                        </motion.div>
-                    </div>
-
-                    {/* Scroll indicator - solo desktop */}
-                    {!isMobile && !reducedMotion && (
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 1.2 }}
-                            className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500"
-                        >
-                            <span className="text-xs uppercase tracking-wider">Scroll</span>
-                            <motion.div
-                                animate={{ y: [0, 10, 0] }}
-                                transition={{ repeat: Infinity, duration: 2 }}
-                                className="w-6 h-10 border-2 border-gray-600 rounded-full flex justify-center"
-                            >
-                                <motion.div
-                                    animate={{ opacity: [1, 0.5, 1], y: [0, 8, 0] }}
-                                    transition={{ repeat: Infinity, duration: 2 }}
-                                    className="w-1.5 h-1.5 bg-amber-400 rounded-full mt-2"
-                                />
-                            </motion.div>
-                        </motion.div>
-                    )}
+                        <p className="mt-4 flex items-center gap-2 border-t border-[#1D2740] pt-4 text-sm text-[#A5B1C4]">
+                            <Check size={16} className="text-[#3DD598]" />
+                            Trazabilidad completa: cada movimiento queda registrado con fecha, motivo y responsable.
+                        </p>
+                    </figure>
                 </section>
 
-                <SistemaSection
-                    id="sistema-home"
-                    ref={sistemaRef}
-                />
-
-                <BrandFullPackSection reducedMotion={reducedMotion} />
-
-                {/* Reproductor de audio accesible */}
-                <AudioPlayer
-
-                    src="/audio/presentacion-tumarca.mp3"
-                    title="Conocé Tu Marca AR"
-                    description="Escuchá nuestra presentación y descubrí cómo podemos ayudarte"
-                    showTranscript={true}
-                    transcript={`En Tu Marca, transformamos ideas en soluciones digitales. 
-                      Somos una agencia de desarrollo web y sistemas a medida en Buenos Aires. 
-                      Creamos sitios web profesionales, aplicaciones personalizadas y sistemas 
-                      que automatizan tu negocio. Nuestro enfoque: tecnología de vanguardia, 
-                      diseño premium y resultados que impulsan tu crecimiento. ¿Listo para 
-                      llevar tu negocio al siguiente nivel? Visitá tumarca.ar y agendá una 
-                      consulta gratuita hoy.`}
-                    className="mb-8"
-                />
-
-                {/* <PricingSection /> */}
-
-                {/* SECCIÓN SERVICIOS */}
-                <section ref={serviciosRef} id="servis-Home" className="relative py-24 md:py-32 px-6">
-                    <div className="max-w-7xl mx-auto">
-                        <motion.div
-                            className="text-center mb-20"
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                        >
-                            <span className="inline-block px-4 py-1.5 bg-purple-500/10 border border-purple-500/30 rounded-full text-purple-300 text-xs uppercase tracking-wider font-semibold mb-4">
-                                Ecosistema integral
-                            </span>
-                            <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-                                El sistema comercial <br />
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">
-                                    que tu empresa necesita
-                                </span>
-                            </h2>
-                            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-                                Cinco servicios diseñados como piezas integrables de una misma estrategia:
-                                adquisición, conversión y fidelización de clientes para empresas que buscan resultados predecibles.
-                            </p>
-                        </motion.div>
-
-                        <motion.div
-                            variants={animations.staggerContainer}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, margin: "-100px" }}
-                            className="space-y-8"
-                        >
-                            {services.map((service, index) => (
-                                <motion.div
-                                    key={index}
-                                    variants={animations.fadeInUp}
-                                    className="group relative"
-                                >
-                                    {/* Glow effect - solo desktop */}
-                                    {!isMobile && !reducedMotion && (
-                                        <div className={`absolute -inset-0.5 bg-gradient-to-r ${service.gradient} rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl`} />
-                                    )}
-
-                                    <div className="relative bg-white/5 backdrop-blur-xl rounded-3xl p-1 border border-white/10">
-                                        <ValorDestacado
-                                            titulo={service.titulo}
-                                            descripcion={service.descripcion}
-                                            imagenSrc={service.imagenSrc}
-                                            alt={service.alt}
-                                            delay={service.delay}
-                                            className="rounded-3xl"
-                                        />
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </motion.div>
-
-                        {/* CTA intermedio - tono consultivo B2B */}
-                        <motion.div
-                            className="text-center mt-20"
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                        >
-                            <p className="text-gray-400 mb-6">¿No tenés claro cuál debería ser tu prioridad?</p>
-                            <a
-                                href="/contact"
-                                onClick={() => trackClick('diagnostic_request', 'services', 'Solicitar diagnóstico estratégico')}
-                                className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/20 rounded-xl text-white hover:bg-white/10 transition-all duration-300"
-                            >
-                                Solicitar diagnóstico estratégico
-                                <ArrowRight size={18} />
-                            </a>
-                        </motion.div>
-                    </div>
-                </section>
-
-                {/* SECCIÓN PORTFOLIO */}
-                <section id="portfolio" className="relative py-24 px-6">
-                    <div className="max-w-7xl mx-auto">
-                        <motion.div
-                            className="text-center mb-16"
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                        >
-                            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
-                                Resultados que <span className="text-amber-400">hablan por sí mismos</span>
-                            </h2>
-                            <p className="text-gray-400 max-w-2xl mx-auto">
-                                Explorá algunos de nuestros proyectos más recientes y descubrí cómo transformamos ideas en marcas memorables.
-                            </p>
-                        </motion.div>
-
-                        {/* Lazy load ImageAccordion */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 40 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: reducedMotion ? 0.3 : 0.6 }}
-                        >
-                            <ImageAccordion />
-                        </motion.div>
-                    </div>
-                </section>
-
-                {/* COMPONENTES ADICIONALES */}
-                <ServicioSEO />
-                <AplicacionesAMedida />
-                <AudiobookPremiumSection />
-                <AplicacionesIA />
-
-                {/* CTA FINAL */}
-                <section id="cta" className="relative py-24 px-6">
-                    <div className="max-w-4xl mx-auto">
-                        <motion.div
-                            className="relative rounded-3xl overflow-hidden p-8 md:p-16 text-center"
-                            initial={{ opacity: 0, scale: 0.98 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                        >
-                            <div className="absolute inset-0 bg-gradient-to-br from-amber-900/30 via-gray-900 to-purple-900/30" />
-                            <div className="absolute inset-0 bg-[url('/pattern-premium.svg')] opacity-10" />
-
-                            <div className="relative z-10">
-                                <motion.div
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                >
-                                    <Star className="mx-auto text-amber-400 mb-6" size={48} />
-                                    <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
-                                        Tu próximo nivel de crecimiento <br />
-                                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">
-                                            empieza con una conversación
+                {/* PROBLEMAS QUE RESOLVEMOS */}
+                <section className="border-y border-[#243049] bg-[#121B2A] px-6 py-20">
+                    <div className="mx-auto max-w-6xl">
+                        <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">¿Tu operación se siente así?</h2>
+                        <ul className="mt-8 grid gap-4 md:grid-cols-2">
+                            {problems.map((p, i) => (
+                                <li key={p} className="group rounded-xl border border-transparent bg-[#0B111B] p-6 text-[#CBD5E3] transition-all hover:border-[#243049] hover:bg-[#121B2A]">
+                                    <div className="flex gap-4">
+                                        <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1F4FFF]/20 text-xs font-bold text-[#7C9BFF]">
+                                            {i + 1}
                                         </span>
-                                    </h2>
-                                    <p className="text-gray-300 text-lg max-w-2xl mx-auto mb-10">
-                                        No somos una agencia más. Somos tu socio estratégico:
-                                        metodología probada, entregas puntuales y soluciones 100% a medida.
-                                    </p>
-                                </motion.div>
-
-                                <motion.div
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: reducedMotion ? 0 : 0.2 }}
-                                    className="flex flex-col sm:flex-row items-center justify-center gap-4"
-                                >
-                                    <a
-                                        href="/contact"
-                                        onClick={() => trackClick('proposal_request', 'services', 'Solicitar propuesta ejecutiva')}
-                                        className="group inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-amber-400 to-amber-600 text-black font-bold text-xl rounded-2xl hover:shadow-2xl hover:shadow-amber-500/50 transition-all duration-300 hover:-translate-y-1"
-                                    >
-                                        Solicitar propuesta ejecutiva
-                                        <ArrowRight className="group-hover:translate-x-1 transition-transform" size={22} />
-                                    </a>
-                                    <span className="text-gray-400 text-sm flex items-center gap-2">
-                                        <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                                        Respuesta en &lt; 24hs
-                                    </span>
-                                </motion.div>
-                            </div>
-                        </motion.div>
+                                        <span className="leading-relaxed">{p}</span>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="mt-8 max-w-2xl text-lg text-[#A5B1C4]">Un sistema propio centraliza la información y elimina la dependencia de la memoria o las buenas intenciones de cada persona.</p>
                     </div>
                 </section>
 
-                {/* Floating CTA para mobile - SIEMPRE visible */}
-                <motion.div
-                    className="fixed bottom-6 left-0 right-0 px-6 z-40 md:hidden"
-                    initial={{ y: 100, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 1 }}
+                {/* CASOS DE ÉXITO */}
+                <section id="casos" className="mx-auto max-w-6xl px-6 py-20">
+                    <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Proyectos que ya están generando impacto</h2>
+                    <div className="mt-10 grid gap-8 lg:grid-cols-2">
+                        {cases.map((c) => (
+                            <article key={c.name} className="group flex flex-col rounded-2xl border border-[#243049] bg-[#121B2A] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[#7C9BFF]/50 hover:shadow-xl hover:shadow-[#1F4FFF]/5">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1F4FFF]/10 text-[#7C9BFF] transition-colors group-hover:bg-[#1F4FFF]/20">
+                                    <c.icon size={24} aria-hidden />
+                                </div>
+                                <h3 className="mt-5 text-2xl font-bold [font-family:var(--font-display)]">{c.name}</h3>
+                                <p className="mt-3 text-[#A5B1C4]"><strong className="text-[#E8EDF5]">El desafío:</strong> {c.problem}</p>
+                                <p className="mt-2 text-[#A5B1C4]"><strong className="text-[#E8EDF5]">Nuestra solución:</strong> {c.built}</p>
+                                <ul className="mt-6 space-y-3">
+                                    {c.features.map((f) => (
+                                        <li key={f} className="flex gap-3 text-sm text-[#CBD5E3]">
+                                            <Check size={18} className="mt-0.5 shrink-0 text-[#3DD598]" aria-hidden />{f}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+
+                {/* MÓDULOS DEL SISTEMA */}
+                <section id="modulos" className="bg-[#131D33] px-6 py-20 text-white">
+                    <div className="mx-auto max-w-6xl">
+                        <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Arquitectura modular</h2>
+                        <p className="mt-4 max-w-2xl text-[#B8C3D4]">No pagás por funcionalidades que no usás. Empezamos con el núcleo y escalamos según tu necesidad.</p>
+                        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                            {modules.map((m) => (
+                                <div key={m.t} className="group flex gap-4 rounded-xl border border-transparent bg-[#0B111B]/40 p-6 transition-all hover:border-[#243049] hover:bg-[#0B111B]">
+                                    <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1F4FFF]/10 text-[#7C9BFF] transition-colors group-hover:bg-[#1F4FFF]/20">
+                                        <m.i size={20} aria-hidden />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-semibold text-white">{m.t}</h3>
+                                        <p className="mt-2 text-sm leading-relaxed text-[#B8C3D4]">{m.d}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* PROCESO DE TRABAJO */}
+                <section id="proceso" className="mx-auto max-w-6xl px-6 py-20">
+                    <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Metodología de trabajo</h2>
+                    <ol className="mt-10 grid gap-8 md:grid-cols-4">
+                        {steps.map((s, i) => (
+                            <li key={s.t} className="relative border-t-2 border-[#1F4FFF] pt-6">
+                                <span className="absolute -top-3.5 left-0 flex h-7 w-7 items-center justify-center rounded-full bg-[#0B111B] border-2 border-[#1F4FFF] text-xs font-bold text-[#7C9BFF]">
+                                    {i + 1}
+                                </span>
+                                <h3 className="text-lg font-bold [font-family:var(--font-display)]">{s.t}</h3>
+                                <p className="mt-2 text-sm leading-relaxed text-[#A5B1C4]">{s.d}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </section>
+
+                {/* PREGUNTAS FRECUENTES */}
+                <section className="border-t border-[#243049] bg-[#121B2A] px-6 py-20">
+                    <div className="mx-auto max-w-3xl">
+                        <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Preguntas frecuentes</h2>
+                        <div className="mt-8 divide-y divide-[#1D2740] border-y border-[#1D2740]">
+                            {faqs.map((f) => (
+                                <details key={f.q} className="group py-5">
+                                    <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-[#E8EDF5] marker:hidden focus-visible:outline-2 focus-visible:outline-[#7C9BFF]">
+                                        {f.q}
+                                        <ChevronDown size={20} className="text-[#7C9BFF] transition-transform duration-300 group-open:rotate-180" />
+                                    </summary>
+                                    <p className="mt-3 text-[#A5B1C4] leading-relaxed">{f.a}</p>
+                                </details>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* CTA FINAL INSTITUCIONAL */}
+                <section id="cta" className="px-6 py-24">
+                    <div className="mx-auto max-w-3xl text-center">
+                        <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-5xl">Hablemos sobre el futuro de tu operación</h2>
+                        <p className="mt-5 text-lg text-[#A5B1C4]">La primera reunión de relevamiento es sin costo. Analizamos tu caso y te proponemos un camino claro.</p>
+                        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
+                            <a 
+                                href={WA('Hola, me gustaría agendar una reunión para evaluar un sistema de gestión a medida.')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => trackClick('whatsapp_click', 'cta_final', 'Agendar reunión')}
+                                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1F4FFF] px-8 py-4 text-base font-semibold text-white shadow-lg shadow-[#1F4FFF]/20 transition-all hover:bg-[#3B63FF] hover:shadow-[#1F4FFF]/40"
+                            >
+                                <MessageCircle size={20} /> Agendar una reunión
+                            </a>
+                            <a 
+                                href="/contact"
+                                onClick={() => trackClick('contact_request', 'cta_final', 'Formulario de contacto')}
+                                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E8EDF5]/20 bg-white/5 px-8 py-4 text-base font-semibold text-[#E8EDF5] transition-all hover:bg-white/10"
+                            >
+                                Enviar un mensaje
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                {/* WhatsApp Flotante (Solo móvil) */}
+                <a
+                    href={WA('Hola, quiero consultar por sus servicios de desarrollo.')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackClick('mobile_cta_click', 'floating_cta', 'WhatsApp')}
+                    className="fixed inset-x-6 bottom-6 z-40 flex items-center justify-center gap-2 rounded-lg bg-[#1F4FFF] py-4 font-semibold text-white shadow-xl shadow-[#1F4FFF]/30 md:hidden"
                 >
-                    <a
-                        href="/contact"
-                        onClick={() => trackClick('mobile_cta_click', 'floating_cta', 'Solicitar propuesta estratégica')}
-                        className="block w-full py-4 bg-gradient-to-r from-amber-400 to-amber-600 text-black font-bold text-center rounded-2xl shadow-2xl shadow-amber-500/30 hover:shadow-amber-500/50 transition-shadow"
-                    >
-                        Solicitar propuesta estratégica →
-                    </a>
-                </motion.div>
+                    <MessageCircle size={20} /> Consultar por WhatsApp
+                </a>
             </main>
         </>
     );
