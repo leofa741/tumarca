@@ -8,36 +8,36 @@ export default function DesarrolloWebContent() {
     // =========================================================================
     // TRACKERS DE SECCIÓN AVANZADOS (Con nombres únicos para el dashboard)
     // =========================================================================
-    const { ref: refHero } = useSectionTracker({ 
-        sectionId: 'hero-dw', 
+    const { ref: refHero } = useSectionTracker({
+        sectionId: 'hero-dw',
         sectionName: 'Desarrollo Web - Hero',
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - Hero'); }
     });
-    
-    const { ref: refServicios } = useSectionTracker({ 
-        sectionId: 'servicios-dw', 
+
+    const { ref: refServicios } = useSectionTracker({
+        sectionId: 'servicios-dw',
         sectionName: 'Desarrollo Web - Servicios',
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - Servicios'); }
     });
-    
-    const { ref: refEstandares } = useSectionTracker({ 
-        sectionId: 'estandares-dw', 
+
+    const { ref: refEstandares } = useSectionTracker({
+        sectionId: 'estandares-dw',
         sectionName: 'Desarrollo Web - Estándares',
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - Estándares'); }
     });
-    
-    const { ref: refProceso } = useSectionTracker({ 
-        sectionId: 'proceso-dw', 
+
+    const { ref: refProceso } = useSectionTracker({
+        sectionId: 'proceso-dw',
         sectionName: 'Desarrollo Web - Proceso',
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - Proceso'); }
     });
-    
-    const { ref: refCta } = useSectionTracker({ 
-        sectionId: 'cta-dw', 
+
+    const { ref: refCta } = useSectionTracker({
+        sectionId: 'cta-dw',
         sectionName: 'Desarrollo Web - CTA',
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - CTA'); }
@@ -45,9 +45,7 @@ export default function DesarrolloWebContent() {
 
     return (
         <main className="min-h-screen bg-[#0B111B] text-[#E8EDF5]">
-            
-            {/* 1. VisitTracker como PRIMER elemento absoluto para capturar la entrada inmediatamente */}
-            <VisitTracker pageName="desarrollo-web" />
+
 
             {/* Fondo ambiental sutil */}
             <div className="fixed inset-0 pointer-events-none">
@@ -59,12 +57,14 @@ export default function DesarrolloWebContent() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#243049] bg-[#121B2A] px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-[#7C9BFF] mb-8">
                     Desarrollo Web Estratégico
                 </div>
+                {/* 1. VisitTracker como PRIMER elemento absoluto para capturar la entrada inmediatamente */}
+                <VisitTracker pageName="desarrollo-web" />
 
                 <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white [font-family:var(--font-playfair)] mb-6 leading-[1.1]">
                     Tu sitio web no es un gasto.<br />
                     <span className="text-[#7C9BFF]">Es tu mejor vendedor.</span>
                 </h1>
-                
+
                 <p className="text-lg md:text-xl text-[#A5B1C4] max-w-3xl mx-auto mb-10 leading-relaxed">
                     Diseñamos y desarrollamos plataformas web rápidas, seguras y optimizadas para convertir visitas en clientes reales, sin depender de plantillas genéricas.
                 </p>
@@ -191,7 +191,7 @@ export default function DesarrolloWebContent() {
                     <p className="text-[#A5B1C4] max-w-2xl mx-auto mb-8 text-lg">
                         Agenda una consultoría gratuita. Analizaremos tu situación actual y te propondremos una hoja de ruta clara, sin compromisos.
                     </p>
-                    
+
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                         <a href="/contact" className="inline-flex items-center gap-2 rounded-lg bg-[#1F4FFF] px-8 py-4 font-semibold text-white transition-colors hover:bg-[#3B63FF]">
                             Agendar consultoría gratuita <ArrowRight size={18} />
