@@ -139,6 +139,7 @@ export default function HomeContent() {
                                 Ver cómo funciona <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                             </a>
                         </div>
+                        <br />
                     </div>
 
                     {/* Indicador de scroll sutil */}
