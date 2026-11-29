@@ -6,7 +6,7 @@ import ChatWidget from "@/components/chatwidget/ChatWidget";
 
 import { Analytics } from "@vercel/analytics/next";
 import ScrollProgressBar from "@/components/scroolprogress/ScrollProgressBar";
-import OnlineVisitors from "@/components/onlinevisitors/OnlineVisitors";
+
 import { Metadata } from "next";
 import AnalyticsTracker from "@/components/analytics/AnalyticsTracker";
 import ClientOnly from "@/components/ClientOnly";
@@ -142,7 +142,7 @@ export default function SiteLayout({
 
           {children}
           <AnalyticsTracker />
-          <OnlineVisitors />
+      
           <ChatWidget />
        
           <Analytics />
