@@ -92,18 +92,68 @@ export default function MLForBusinessPage() {
   const [activeStep, setActiveStep] = useState(0);
 
   // =========================================================================
-  // TRACKERS DE SECCIÓN (Reutilizados también para las animaciones de framer-motion)
+  // TRACKERS DE SECCIÓN (Con sectionName ÚNICO para el dashboard)
   // =========================================================================
-  const { ref: heroRef } = useSectionTracker({ sectionId: 'hero-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
-  const { ref: storytellingRef } = useSectionTracker({ sectionId: 'storytelling-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
-  const { ref: benefitsRef } = useSectionTracker({ sectionId: 'benefits-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
-  const { ref: errorsRef } = useSectionTracker({ sectionId: 'errores-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
-  const { ref: processRef } = useSectionTracker({ sectionId: 'proceso-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
-  const { ref: socialProofRef } = useSectionTracker({ sectionId: 'prueba-social-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
-  const { ref: platformRef } = useSectionTracker({ sectionId: 'plataforma-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
-  const { ref: sectorsRef } = useSectionTracker({ sectionId: 'sectores-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
-  const { ref: guaranteeRef } = useSectionTracker({ sectionId: 'garantia-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
-  const { ref: ctaRef } = useSectionTracker({ sectionId: 'cta-ml', sectionName: 'Machine Learning', minReadTime: 3000 });
+  const { ref: heroRef } = useSectionTracker({ 
+    sectionId: 'hero-ml', 
+    sectionName: 'ML - Hero', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Hero'); }
+  });
+  const { ref: storytellingRef } = useSectionTracker({ 
+    sectionId: 'storytelling-ml', 
+    sectionName: 'ML - Storytelling', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Storytelling'); }
+  });
+  const { ref: benefitsRef } = useSectionTracker({ 
+    sectionId: 'benefits-ml', 
+    sectionName: 'ML - Beneficios', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Beneficios'); }
+  });
+  const { ref: errorsRef } = useSectionTracker({ 
+    sectionId: 'errores-ml', 
+    sectionName: 'ML - Errores Comunes', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Errores Comunes'); }
+  });
+  const { ref: processRef } = useSectionTracker({ 
+    sectionId: 'proceso-ml', 
+    sectionName: 'ML - Proceso', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Proceso'); }
+  });
+  const { ref: socialProofRef } = useSectionTracker({ 
+    sectionId: 'prueba-social-ml', 
+    sectionName: 'ML - Prueba Social', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Prueba Social'); }
+  });
+  const { ref: platformRef } = useSectionTracker({ 
+    sectionId: 'plataforma-ml', 
+    sectionName: 'ML - Plataforma', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Plataforma'); }
+  });
+  const { ref: sectorsRef } = useSectionTracker({ 
+    sectionId: 'sectores-ml', 
+    sectionName: 'ML - Sectores', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Sectores'); }
+  });
+  const { ref: guaranteeRef } = useSectionTracker({ 
+    sectionId: 'garantia-ml', 
+    sectionName: 'ML - Garantía', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Garantía'); }
+  });
+  const { ref: ctaRef } = useSectionTracker({ 
+    sectionId: 'cta-ml', 
+    sectionName: 'ML - CTA', 
+    minReadTime: 4000,
+    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - CTA'); }
+  });
 
   // Reutilizamos las refs del tracker para las animaciones de entrada
   const isHeroInView = useInView(heroRef as any, { once: true, margin: "-100px" });
@@ -173,6 +223,9 @@ export default function MLForBusinessPage() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-black text-white overflow-x-hidden">
       
+      {/* 1. VisitTracker como PRIMER elemento absoluto para capturar la entrada */}
+      <VisitTracker pageName="machine-learning" />
+
       {/* Background premium animado */}
       <div className="fixed inset-0 pointer-events-none">
         <motion.div 
@@ -195,8 +248,6 @@ export default function MLForBusinessPage() {
 
       {/* HERO SECTION */}
       <section ref={heroRef} className="relative container mx-auto px-6 py-20 md:py-32 lg:py-40">
-        <VisitTracker pageName="machine-learning" />
-        
         <motion.div 
           className="max-w-5xl mx-auto text-center"
           initial={{ opacity: 0, y: 40 }}
