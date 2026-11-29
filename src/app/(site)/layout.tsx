@@ -126,7 +126,7 @@ export default function SiteLayout({
 }) {
   return (
     <>
-      <ClientOnly fallback={<div className="h-20 bg-black" />}>
+      <ClientOnly fallback={<div className="h-10 bg-black" />}>
         <Header />
       </ClientOnly>
       <ScrollProgressBar

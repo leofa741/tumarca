@@ -1,264 +1,171 @@
 import { Metadata } from "next";
+import { Globe, ShoppingCart, Code, Zap, Shield, TrendingUp, ArrowRight, CheckCircle2 } from "lucide-react";
 import VisitTracker from '@/app/(marketing)/components/VisitTracker';
 
 export const metadata: Metadata = {
     title: "Desarrollo Web Profesional para Empresas | TuMarca.ar",
-    description: "Diseñamos y desarrollamos sitios web rápidos, modernos y orientados a convertir visitas en clientes. Desarrollo web personalizado con SEO, WhatsApp y herramientas de automatización.",
+    description: "Diseñamos y desarrollamos sitios web rápidos, modernos y orientados a convertir visitas en clientes. Desarrollo web personalizado con SEO y automatización.",
 };
 
 export default function DesarrolloWebPage() {
     return (
-        <>
-            <section className="max-w-5xl mx-auto px-6 py-16 md:py-24 text-center">
-                <VisitTracker
-                pageName="desarrollo-web"
-              />
-                <h1 className="text-4xl md:text-6xl font-bold text-gray-200 dark:text-white mb-6 leading-tight">
-                  Desarrollo Web Profesional para Empresas
+        <main className="min-h-screen bg-[#0B111B] text-[#E8EDF5]">
+            {/* Fondo ambiental sutil (consistente con el resto del sitio) */}
+            <div className="fixed inset-0 pointer-events-none">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-[#1F4FFF]/5 rounded-full blur-[120px]" />
+            </div>
+
+            {/* HERO: Directo al valor de negocio */}
+            <section className="relative mx-auto max-w-5xl px-6 py-20 md:py-32 text-center">
+                <VisitTracker pageName="desarrollo-web" />
+                
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#243049] bg-[#121B2A] px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-[#7C9BFF] mb-8">
+                    Desarrollo Web Estratégico
+                </div>
+
+                <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white [font-family:var(--font-playfair)] mb-6 leading-[1.1]">
+                    Tu sitio web no es un gasto.<br />
+                    <span className="text-[#7C9BFF]">Es tu mejor vendedor.</span>
                 </h1>
-                <p className="text-lg md:text-xl text-gray-100 dark:text-gray-300 max-w-3xl mx-auto mb-10">
-                    No construimos solo sitios web. Creamos <strong>herramientas digitales estratégicas</strong> que generan leads, aumentan ventas y fortalecen tu marca.
+                
+                <p className="text-lg md:text-xl text-[#A5B1C4] max-w-3xl mx-auto mb-10 leading-relaxed">
+                    Diseñamos y desarrollamos plataformas web rápidas, seguras y optimizadas para convertir visitas en clientes reales, sin depender de plantillas genéricas.
                 </p>
 
-                <div className="flex flex-col sm:flex-row justify-center gap-4 text-sm md:text-base">
-                    <span className="px-6 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-full">
-                        ⚡ Rendimiento optimizado
-                    </span>
-                    <span className="px-6 py-2 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 rounded-full">
-                        🔒 Seguridad de nivel empresarial
-                    </span>
-                    <span className="px-6 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-full">
-                        📈 SEO técnico incluido
-                    </span>
+                <div className="flex flex-col sm:flex-row justify-center gap-4">
+                    {['Rendimiento extremo (<1.5s)', 'SEO técnico nativo', 'Código 100% de tu propiedad'].map((item, i) => (
+                        <div key={i} className="flex items-center gap-2 rounded-lg border border-[#243049] bg-[#121B2A]/50 px-4 py-2 text-sm text-[#E8EDF5]">
+                            <CheckCircle2 size={16} className="text-[#3DD598]" />
+                            {item}
+                        </div>
+                    ))}
                 </div>
             </section>
 
-            {/* STORYTELLING EMOCIONAL — PSICOLOGÍA DEL DESEO */}
-            <section className="max-w-4xl mx-auto px-6 py-16 bg-gradient-to-r from-gray-900 to-gray-800 dark:from-gray-950 dark:to-black rounded-3xl text-white text-center">
-                <h2 className="text-3xl font-bold mb-6">Imagina esto...</h2>
-                <p className="text-lg mb-8 leading-relaxed">
-                    Tu sitio web no solo se ve increíble... <strong>cada visitante se convierte en cliente potencial</strong>.<br />
-                    Google te ama y te posiciona en el top 3.<br />
-                    Tu equipo gestiona todo sin depender de terceros.<br />
-                    Y tú... duermes tranquilo sabiendo que tu inversión digital <strong>está generando ROI mes a mes</strong>.
-                </p>
-                <p className="italic text-gray-300">
-                    Eso no es un sueño. Es lo que entregamos a cada cliente.
-                </p>
-            </section>
-
-            {/* Servicios Destacados */}
-            <section className="max-w-5xl mx-auto px-6 py-16">
-                <h2 className="text-3xl font-bold text-gray-200 dark:text-white text-center mb-12">
-                    Lo que Ofrecemos a tu Empresa
-                </h2>
-
-                <div className="grid md:grid-cols-3 gap-10">
-                    {/* Servicio 1 */}
-                    <div className="bg-whitez dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100 dark:border-gray-700">
-                        <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
-                            Sitios Web Corporativos
-                        </h3>
-                        <p className="text-gray-600 dark:text-gray-300 mb-6">
-                            Modernos, rápidos y diseñados para transmitir autoridad. Ideal para empresas que necesitan una presencia digital profesional y escalable.
-                        </p>
-                        <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li className="flex items-center gap-2">
-                                <span className="text-green-500">✓</span> Diseño responsive y accesible
-                            </li>
-                            <li className="flex items-center gap-2">
-                                <span className="text-green-500">✓</span> Carga en menos de 1.5 segundos
-                            </li>
-                            <li className="flex items-center gap-2">
-                                <span className="text-green-500">✓</span> Integración con métodos de pago
-                            </li>
-                        </ul>
-                    </div>
-
-                    {/* Servicio 2 */}
-                    <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100 dark:border-gray-700">
-                        <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
-                            E-commerce a Medida
-                        </h3>
-                        <p className="text-gray-600 dark:text-gray-300 mb-6">
-                            Plataformas de venta online seguras, personalizadas y listas para escalar. Con métricas claras y experiencia de compra optimizada.
-                        </p>
-                        <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li className="flex items-center gap-2">
-                                <span className="text-green-500">✓</span> Pasarelas de pago integradas
-                            </li>
-                            <li className="flex items-center gap-2">
-                                <span className="text-green-500">✓</span> Gestión de inventario y logística
-                            </li>
-                            <li className="flex items-center gap-2">
-                                <span className="text-green-500">✓</span> Optimización de conversión (CRO)
-                            </li>
-                        </ul>
-                    </div>
-
-                    {/* Servicio 3 */}
-                    <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100 dark:border-gray-700">
-                        <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
-                            Aplicaciones Web Personalizadas
-                        </h3>
-                        <p className="text-gray-600 dark:text-gray-300 mb-6">
-                            Soluciones digitales únicas para automatizar procesos, mejorar la productividad o lanzar un nuevo producto digital.
-                        </p>
-                        <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li className="flex items-center gap-2">
-                                <span className="text-green-500">✓</span> Desarrollo full-stack con React, Next.js, Node
-                            </li>
-                            <li className="flex items-center gap-2">
-                                <span className="text-green-500">✓</span> APIs y bases de datos seguras
-                            </li>
-                            <li className="flex items-center gap-2">
-                                <span className="text-green-500">✓</span> Panel de administración intuitivo
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            {/* ERRORES COMUNES — PSICOLOGÍA DEL DOLOR */}
-            <section className="max-w-5xl mx-auto px-6 py-16 bg-red-50 dark:bg-red-900/10 rounded-3xl">
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
-                    ❌ Lo que la mayoría hace mal (y tú puedes evitar)
-                </h2>
-                <div className="grid md:grid-cols-2 gap-8 text-gray-700 dark:text-gray-300">
-                    <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow">
-                        <h4 className="font-bold text-red-600 dark:text-red-400 mb-2">💡 Contratar por precio, no por valor</h4>
-                        <p>Terminan con sitios lentos, inseguros y que no generan ventas. El ahorro inicial se convierte en pérdida constante.</p>
-                    </div>
-                    <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow">
-                        <h4 className="font-bold text-red-600 dark:text-red-400 mb-2">💡 Ignorar el SEO técnico</h4>
-                        <p>El sitio más bonito es invisible si Google no lo indexa bien. Nosotros lo construimos pensando en algoritmos y humanos.</p>
-                    </div>
-                    <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow">
-                        <h4 className="font-bold text-red-600 dark:text-red-400 mb-2">💡 No planificar el crecimiento</h4>
-                        <p>El sitio no escala, se rompe con el tráfico o no soporta nuevas funcionalidades. Nosotros construimos para el futuro.</p>
-                    </div>
-                    <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow">
-                        <h4 className="font-bold text-red-600 dark:text-red-400 mb-2">💡 Falta de colaboración constante</h4>
-                        <p>Proyectos opacos generan malentendidos. Nosotros trabajamos contigo, no para ti.</p>
-                    </div>
-                </div>
-            </section>
-
-            {/* POR QUÉ ELEGIRNOS */}
-            <section className="max-w-5xl mx-auto px-6 py-16 bg-white dark:bg-gray-800 rounded-3xl shadow-md mt-12 mb-20">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                        ¿Por qué Empresas como la Tuya Confiaron en Nosotros?
+            {/* SERVICIOS: Limpio y sin listas interminables */}
+            <section className="relative mx-auto max-w-6xl px-6 py-20">
+                <div className="text-center mb-16">
+                    <h2 className="text-3xl font-bold tracking-tight text-white [font-family:var(--font-playfair)] md:text-4xl">
+                        Soluciones digitales a tu medida
                     </h2>
-                    <p className="text-gray-600 dark:text-gray-300 mt-4 max-w-2xl mx-auto">
-                        No solo entregamos código. Entregamos resultados medibles.
+                    <p className="mt-3 text-[#A5B1C4] max-w-2xl mx-auto">
+                        No importa el tamaño de tu empresa, construimos la herramienta exacta que necesitas para crecer.
                     </p>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-10 items-center">
-                    <div>
-                        <ul className="space-y-5">
-                            <li className="flex items-start gap-3">
-                                <span className="text-2xl text-blue-500">🚀</span>
-                                <div>
-                                    <strong className="text-gray-900 dark:text-white">Entregas rápidas, sin sacrificar calidad</strong>
-                                    <p className="text-gray-600 dark:text-gray-300 text-sm mt-1">
-                                        Promedio de lanzamiento en 4-6 semanas con revisión continua.
-                                    </p>
-                                </div>
-                            </li>
-                            <li className="flex items-start gap-3">
-                                <span className="text-2xl text-purple-500">🔍</span>
-                                <div>
-                                    <strong className="text-gray-900 dark:text-white">SEO técnico desde el primer día</strong>
-                                    <p className="text-gray-600 dark:text-gray-300 text-sm mt-1">
-                                        Sitios indexables, rápidos y optimizados para posicionarse en Google.
-                                    </p>
-                                </div>
-                            </li>
-                            <li className="flex items-start gap-3">
-                                <span className="text-2xl text-green-500">🤝</span>
-                                <div>
-                                    <strong className="text-gray-900 dark:text-white">Colaboración constante</strong>
-                                    <p className="text-gray-600 dark:text-gray-300 text-sm mt-1">
-                                        Reuniones semanales, acceso al tablero de proyecto y feedback continuo.
-                                    </p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
+                <div className="grid md:grid-cols-3 gap-6">
+                    {[
+                        {
+                            icon: Globe,
+                            title: "Sitios Web Corporativos",
+                            desc: "Presencia digital profesional que transmite autoridad. Diseño premium, carga ultrarrápida y optimizado para captar leads."
+                        },
+                        {
+                            icon: ShoppingCart,
+                            title: "E-commerce a Medida",
+                            desc: "Plataformas de venta online seguras y escalables. Integración con pasarelas de pago, gestión de stock y experiencia de compra fluida."
+                        },
+                        {
+                            icon: Code,
+                            title: "Aplicaciones Web (SaaS)",
+                            desc: "Sistemas internos o productos digitales para automatizar procesos, gestionar equipos o lanzar nuevos modelos de negocio."
+                        }
+                    ].map((service, i) => (
+                        <div key={i} className="group rounded-xl border border-[#243049] bg-[#121B2A] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[#7C9BFF]/50">
+                            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-[#1F4FFF]/10 text-[#7C9BFF]">
+                                <service.icon size={24} />
+                            </div>
+                            <h3 className="mb-3 text-xl font-semibold text-[#E8EDF5]">{service.title}</h3>
+                            <p className="text-sm leading-relaxed text-[#A5B1C4]">{service.desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </section>
 
-                    <div className="bg-gray-100 dark:bg-gray-700 p-6 rounded-2xl text-sm text-gray-700 dark:text-gray-300 italic">
-                        <blockquote>
-                            &quot;En 3 meses, nuestro nuevo e-commerce aumentó un 68% las ventas online. Además, el sitio carga un 70% más rápido que el anterior. Altamente recomendado para proyectos serios.&quot;
-                            <footer className="mt-4 font-medium text-gray-900 dark:text-white">
-                                — Laura Méndez, Directora de Marketing en Nexora Tech
-                            </footer>
-                        </blockquote>
+            {/* ESTÁNDARES DE CALIDAD (Reemplaza a "Errores comunes" y "Garantía" con un enfoque positivo y profesional) */}
+            <section className="relative border-y border-[#243049] bg-[#121B2A] px-6 py-20">
+                <div className="mx-auto max-w-6xl">
+                    <div className="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h2 className="text-3xl font-bold tracking-tight text-white [font-family:var(--font-playfair)] md:text-4xl mb-6">
+                                Estándares que nos <span className="text-[#7C9BFF]">diferencian</span>
+                            </h2>
+                            <p className="text-[#A5B1C4] leading-relaxed mb-8">
+                                Muchos desarrolladores entregan "código que funciona". Nosotros entregamos activos digitales diseñados para rendir, escalar y posicionar tu marca desde el primer día.
+                            </p>
+                            <a href="/contact" className="inline-flex items-center gap-2 rounded-lg bg-[#1F4FFF] px-6 py-3.5 font-semibold text-white transition-colors hover:bg-[#3B63FF]">
+                                Hablemos de tu proyecto <ArrowRight size={18} />
+                            </a>
+                        </div>
+
+                        <div className="space-y-6">
+                            {[
+                                { icon: Zap, title: "Velocidad de carga", desc: "Optimización extrema para que tu sitio cargue en menos de 1.5 segundos, mejorando la experiencia y el ranking en Google." },
+                                { icon: Shield, title: "Seguridad y Propiedad", desc: "Tú eres el dueño absoluto de tu código, tu dominio y tus datos. Sin letras chicas ni dependencias eternas." },
+                                { icon: TrendingUp, title: "SEO Técnico Nativo", desc: "La estructura, las metaetiquetas y la velocidad se construyen pensando en los algoritmos de búsqueda desde el día uno." }
+                            ].map((item, i) => (
+                                <div key={i} className="flex gap-4">
+                                    <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1F4FFF]/10 text-[#7C9BFF]">
+                                        <item.icon size={20} />
+                                    </div>
+                                    <div>
+                                        <h4 className="font-semibold text-[#E8EDF5]">{item.title}</h4>
+                                        <p className="mt-1 text-sm text-[#A5B1C4]">{item.desc}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* PROCESO TRANSPARENTE — REDUCE ANSIEDAD */}
-            <section className="max-w-5xl mx-auto px-6 py-16">
-                <h2 className="text-3xl font-bold text-center text-gray-200 dark:text-white mb-12">
-                    Así Trabajamos Contigo (Sin Sorpresas)
-                </h2>
-                <div className="grid md:grid-cols-4 gap-6 text-center">
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition">
-                        <div className="w-12 h-12 mx-auto bg-blue-100 dark:bg-blue-900/40 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-300 font-bold text-lg mb-4">1</div>
-                        <h3 className="font-semibold text-gray-900 dark:text-white">Descubrimiento</h3>
-                        <p className="text-gray-600 dark:text-gray-400 text-sm mt-2">Entrevista profunda. Metas, audiencia, competencia.</p>
-                    </div>
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition">
-                        <div className="w-12 h-12 mx-auto bg-blue-100 dark:bg-blue-900/40 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-300 font-bold text-lg mb-4">2</div>
-                        <h3 className="font-semibold text-gray-900 dark:text-white">Diseño & Aprobación</h3>
-                        <p className="text-gray-600 dark:text-gray-400 text-sm mt-2">Wireframes, prototipos interactivos. Tú decides.</p>
-                    </div>
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition">
-                        <div className="w-12 h-12 mx-auto bg-blue-100 dark:bg-blue-900/40 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-300 font-bold text-lg mb-4">3</div>
-                        <h3 className="font-semibold text-gray-900 dark:text-white">Desarrollo & Pruebas</h3>
-                        <p className="text-gray-600 dark:text-gray-400 text-sm mt-2">Construcción ágil. Pruebas de usabilidad y rendimiento.</p>
-                    </div>
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition">
-                        <div className="w-12 h-12 mx-auto bg-blue-100 dark:bg-blue-900/40 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-300 font-bold text-lg mb-4">4</div>
-                        <h3 className="font-semibold text-gray-900 dark:text-white">Lanzamiento & Soporte</h3>
-                        <p className="text-gray-600 dark:text-gray-400 text-sm mt-2">Capacitación, documentación y soporte post-lanzamiento.</p>
-                    </div>
+            {/* PROCESO: Simplificado a 4 pasos claros */}
+            <section className="relative mx-auto max-w-6xl px-6 py-20">
+                <div className="text-center mb-16">
+                    <h2 className="text-3xl font-bold tracking-tight text-white [font-family:var(--font-playfair)] md:text-4xl">
+                        Un proceso transparente, sin sorpresas
+                    </h2>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    {[
+                        { step: "01", title: "Relevamiento", desc: "Analizamos tus objetivos, audiencia y competencia para definir el alcance exacto." },
+                        { step: "02", title: "Diseño", desc: "Creamos prototipos visuales interactivos. Tú apruebas la estética antes de que escribamos código." },
+                        { step: "03", title: "Desarrollo", desc: "Construcción ágil con revisiones periódicas para asegurar que todo funcione a la perfección." },
+                        { step: "04", title: "Lanzamiento", desc: "Puesta en producción, capacitación a tu equipo y soporte técnico post-lanzamiento." }
+                    ].map((item, i) => (
+                        <div key={i} className="relative border-t-2 border-[#1F4FFF] pt-6">
+                            <span className="absolute -top-3.5 left-0 flex h-7 w-7 items-center justify-center rounded-full bg-[#0B111B] border-2 border-[#1F4FFF] text-xs font-bold text-[#7C9BFF]">
+                                {item.step}
+                            </span>
+                            <h3 className="text-lg font-bold text-[#E8EDF5] mb-2">{item.title}</h3>
+                            <p className="text-sm leading-relaxed text-[#A5B1C4]">{item.desc}</p>
+                        </div>
+                    ))}
                 </div>
             </section>
 
-            {/* GARANTÍA PSICOLÓGICA — REDUCE RIESGO */}
-            <section className="max-w-4xl mx-auto px-6 py-16 bg-green-50 dark:bg-green-900/10 rounded-3xl text-center">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">✅ Tu inversión está protegida</h2>
-                <p className="text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-                    Si en los primeros 30 días no estás 100% satisfecho con el resultado, ajustamos hasta que lo estés. 
-                    <strong className="block mt-2">Sin costos adicionales. Sin excusas.</strong>
-                </p>
+            {/* CTA FINAL: Sobrio y directo */}
+            <section className="relative mx-auto max-w-4xl px-6 py-20 ">
+                <div className="rounded-2xl border border-[#243049] bg-[#121B2A] p-8 md:p-12 text-center">
+                    <h2 className="text-3xl font-bold text-white [font-family:var(--font-playfair)] md:text-4xl mb-4">
+                        ¿Listo para profesionalizar tu presencia digital?
+                    </h2>
+                    <p className="text-[#A5B1C4] max-w-2xl mx-auto mb-8 text-lg">
+                        Agenda una consultoría gratuita. Analizaremos tu situación actual y te propondremos una hoja de ruta clara, sin compromisos.
+                    </p>
+                    
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="/contact" className="inline-flex items-center gap-2 rounded-lg bg-[#1F4FFF] px-8 py-4 font-semibold text-white transition-colors hover:bg-[#3B63FF]">
+                            Agendar consultoría gratuita <ArrowRight size={18} />
+                        </a>
+                        <span className="flex items-center gap-2 text-sm text-[#8593A8]">
+                            <span className="h-2 w-2 rounded-full bg-[#3DD598]" />
+                            Respuesta garantizada en 24 hs
+                        </span>
+                    </div>
+                </div>
             </section>
-
-            {/* CTA FINAL CON URGENCIA SUAVE */}
-            <section className="max-w-4xl mx-auto px-6 py-16 text-center">
-                <h2 className="text-3xl font-bold text-gray-200 dark:text-white mb-6">
-                    ¿Listo para Transformar tu Presencia Digital?
-                </h2>
-                <p className="text-lg text-gray-600 dark:text-gray-300 mb-10 max-w-2xl mx-auto">
-                    Agenda una consulta gratuita y te mostramos cómo podemos ayudarte a alcanzar tus objetivos con una solución web estratégica.
-                </p>
-                <a
-                    href="/contact"
-                    className="px-8 py-4 rounded-xl text-lg font-semibold shadow-lg 
-                     bg-gradient-to-r from-blue-600 to-purple-600 text-white 
-                     hover:from-blue-700 hover:to-purple-700 
-                     dark:from-blue-500 dark:to-purple-500 dark:hover:from-blue-600 dark:hover:to-purple-600
-                     transition-all duration-300 transform hover:scale-105"
-                >
-                    📞 Solicitar 
-                </a>
-                <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
-                    Sin compromiso. Respuesta en menos de 24 horas. Cupos limitados esta semana.
-                </p>
-            </section>
-        </>
+        </main>
     );
 }

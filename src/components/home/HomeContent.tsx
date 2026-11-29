@@ -1,12 +1,10 @@
 'use client';
 
 import { Bricolage_Grotesque, Inter } from 'next/font/google';
-import { ArrowRight, MessageCircle, FileText, ClipboardList, Package, Wallet, Building2, Users, BarChart3, Check, ChevronDown, ShieldCheck, Zap, Layers } from 'lucide-react';
+import { ArrowRight, MessageCircle, FileText, ClipboardList, Package, Wallet, Building2, Users, BarChart3, Check, ChevronDown, ShieldCheck, Zap, Layers, Play } from 'lucide-react';
 import SchemaMarkup from '../SchemaMarkup';
 import VisitTracker from '@/app/(marketing)/components/VisitTracker';
 import { trackClick } from '@/lib/trackClick';
-import { CompanyHero } from '../headerpage/HeaderPage';
-
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display' });
 const body = Inter({ subsets: ['latin'], variable: '--font-body' });
@@ -73,12 +71,83 @@ export default function HomeContent() {
     return (
         <>
             <SchemaMarkup type="home" />
-            <CompanyHero /> {/* <-- Presentación corporativa de la empresa */}
             
             <main className={`${display.variable} ${body.variable} min-h-screen overflow-x-hidden bg-[#0B111B] text-[#E8EDF5] [font-family:var(--font-body)]`}>
                 <VisitTracker pageName="Home" />
 
-                {/* SECCIÓN: NUESTRO ENFOQUE (Transición de la empresa al producto) */}
+                {/* ================================================================= */}
+                {/* HERO CON VIDEO DE FONDO: Impactante, limpio y optimizado */}
+                {/* ================================================================= */}
+                <section className="relative flex min-h-[90vh] w-full items-center justify-center overflow-hidden border-b border-[#243049]">
+                    
+                    {/* 1. Video de fondo (Reemplaza '/videos/hero-bg.mp4' con tu archivo real) */}
+                    {/* TIP: Usá un video de 5-10 segundos, sin sonido, comprimido en .mp4 o .webm (máx 2-3MB) */}
+                    <video
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="absolute inset-0 h-full w-full object-cover opacity-40"
+                    >
+                        <source src="/video/videoblocks-29331_cg_byhgow2kp_720__D.mp4" type="video/mp4" />
+                        {/* Fallback por si el video no carga: un gradiente animado */}
+                        <div className="absolute inset-0 bg-[#0B111B]" />
+                    </video>
+
+                    {/* 2. Overlay degradado: Garantiza que el texto sea 100% legible y se funda con el resto de la página */}
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#0B111B]/70 via-[#0B111B]/80 to-[#0B111B]" />
+                    
+                    {/* 3. Grilla tecnológica sutil (efecto "premium tech") */}
+                    <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+
+                    {/* 4. Contenido del Hero */}
+                    <div className="relative z-10 mx-auto max-w-5xl px-6 text-center pt-20">
+                        <div className="inline-flex items-center gap-2 rounded-full border border-[#243049] bg-[#121B2A]/80 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-[#7C9BFF] backdrop-blur-sm mb-8">
+                            <span className="relative flex h-2 w-2">
+                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3DD598] opacity-75"></span>
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#3DD598]"></span>
+                            </span>
+                            Desarrollo de Software & Soluciones Digitales
+                        </div>
+
+                        <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white [font-family:var(--font-display)] md:text-6xl lg:text-7xl">
+                            Tecnología a medida que{' '}
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E8EDF5] to-[#8593A8]">
+                                impulsa el crecimiento
+                            </span>{' '}
+                            de tu empresa.
+                        </h1>
+
+                        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#A5B1C4] md:text-xl">
+                            Diseñamos y desarrollamos plataformas web, sistemas de gestión y soluciones digitales que centralizan tu operación. Sin atajos, con total control de tus datos.
+                        </p>
+
+                        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                            <a 
+                                href={WA('Hola, me gustaría conocer más sobre sus servicios de desarrollo a medida.')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => trackClick('whatsapp_click', 'hero_video', 'Contactar por WhatsApp')}
+                                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1F4FFF] px-8 py-4 text-base font-semibold text-white shadow-lg shadow-[#1F4FFF]/20 transition-all hover:bg-[#3B63FF] hover:shadow-[#1F4FFF]/40"
+                            >
+                                <MessageCircle size={18} /> Hablemos de tu proyecto
+                            </a>
+                            <a 
+                                href="#soluciones"
+                                className="group inline-flex items-center justify-center gap-2 rounded-lg border border-[#E8EDF5]/20 bg-white/5 px-8 py-4 text-base font-semibold text-[#E8EDF5] transition-all hover:bg-white/10"
+                            >
+                                Ver cómo funciona <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* Indicador de scroll sutil */}
+                    <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-[#8593A8]">
+                        <ChevronDown size={24} />
+                    </div>
+                </section>
+
+                {/* SECCIÓN: NUESTRO ENFOQUE */}
                 <section className="border-b border-[#243049] bg-[#121B2A] px-6 py-16">
                     <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
                         {[

@@ -1,71 +1,95 @@
-// components/ContactSection.tsx
-import { Mail, Phone, MessageSquare, Clock } from 'lucide-react';
+'use client';
+
+import { Mail, MessageSquare, Clock, ArrowRight } from 'lucide-react';
 import FormContact from './FormContact';
 import VisitTracker from '@/app/(marketing)/components/VisitTracker';
 
 export default function ContactSection() {
   return (
-    <section className="container mx-auto px-6 py-20 md:py-28 lg:py-36">
-      <div className="max-w-4xl mx-auto text-center space-y-8">
-        {/* Título */} <VisitTracker
-                pageName="contact" 
-              />
-        <h1 className="text-4xl md:text-6xl font-semibold text-white">
-          Estamos listos para ayudarte
-        </h1>
-        <p className="text-gray-400 text-lg leading-relaxed">
-          ¿Tenés un proyecto en mente o querés potenciar tu marca? <strong>Hablemos</strong>. 
-          Estamos aquí para escucharte y acompañarte en cada paso.
-        </p>
+    <section className="relative bg-[#0B111B] px-6 py-20 md:py-28">
+      {/* Luz de fondo ambiental sutil para dar profundidad */}
+      <div className="absolute top-1/2 left-1/2 -z-10 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1F4FFF]/5 blur-[120px]" />
+      
+      <VisitTracker pageName="contact" />
 
-        {/* Información de contacto */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+      <div className="mx-auto max-w-5xl">
+        {/* Encabezado de la sección */}
+        <div className="mb-16 text-center">
+          <h1 className="text-4xl font-bold tracking-tight text-[#E8EDF5] [font-family:var(--font-display)] md:text-5xl lg:text-6xl">
+            Estamos listos para <span className="text-[#7C9BFF]">escucharte</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#A5B1C4]">
+            ¿Tenés un proyecto en mente o querés potenciar tu marca con tecnología a medida? 
+            Hablemos. Estamos aquí para acompañarte en cada paso.
+          </p>
+        </div>
+
+        {/* Tarjetas de Información de Contacto */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {/* Email */}
           <a
             href="mailto:hola@tumarca.ar"
-            className="flex flex-col items-center p-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/10 transition-all duration-300 group"
+            className="group relative flex flex-col items-center rounded-xl border border-[#243049] bg-[#121B2A] p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#7C9BFF]/50 hover:shadow-lg hover:shadow-[#1F4FFF]/5"
           >
-            <Mail className="text-amber-500 mb-4 group-hover:scale-110 transition-transform" size={28} />
-            <h3 className="text-white font-semibold mb-2">Envianos un mail</h3>
-            <p className="text-gray-300 text-sm">hola@tumarca.ar</p>
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#1F4FFF]/10 text-[#7C9BFF] transition-colors group-hover:bg-[#1F4FFF]/20">
+              <Mail size={24} />
+            </div>
+            <h3 className="text-base font-semibold text-[#E8EDF5]">Envianos un mail</h3>
+            <p className="mt-2 text-sm text-[#A5B1C4]">hola@tumarca.ar</p>
           </a>
 
           {/* WhatsApp */}
           <a
-            href="https://wa.me/541141461312"
+            href="https://wa.me/5491141461312"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center p-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/10 transition-all duration-300 group"
+            className="group relative flex flex-col items-center rounded-xl border border-[#243049] bg-[#121B2A] p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#7C9BFF]/50 hover:shadow-lg hover:shadow-[#1F4FFF]/5"
           >
-            <MessageSquare className="text-amber-500 mb-4 group-hover:scale-110 transition-transform" size={28} />
-            <h3 className="text-white font-semibold mb-2">WhatsApp</h3>
-            <p className="text-gray-300 text-sm">+54 11 4146-1312</p>
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#1F4FFF]/10 text-[#7C9BFF] transition-colors group-hover:bg-[#1F4FFF]/20">
+              <MessageSquare size={24} />
+            </div>
+            <h3 className="text-base font-semibold text-[#E8EDF5]">WhatsApp</h3>
+            <p className="mt-2 text-sm text-[#A5B1C4]">+54 9 11 4146-1312</p>
           </a>
 
-          {/* Disponibilidad */}
-          <div className="flex flex-col items-center p-6 bg-gradient-to-b from-amber-500/10 to-transparent border border-amber-500/20 rounded-xl">
-            <Clock className="text-amber-500 mb-4" size={28} />
-            <h3 className="text-white font-semibold mb-2">Horario de contacto</h3>
-            <p className="text-gray-300 text-sm">Lunes a Viernes<br />9:00 a 18:00 hs</p>
+          {/* Disponibilidad (Estático, sin hover de elevación) */}
+          <div className="group relative flex flex-col items-center rounded-xl border border-[#243049] bg-[#121B2A] p-6 text-center">
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#3DD598]/10 text-[#3DD598]">
+              <Clock size={24} />
+            </div>
+            <h3 className="text-base font-semibold text-[#E8EDF5]">Horario de atención</h3>
+            <p className="mt-2 text-sm text-[#A5B1C4]">
+              Lunes a Viernes<br />
+              <span className="font-medium text-[#E8EDF5]">9:00 a 18:00 hs</span>
+            </p>
           </div>
         </div>
 
-        {/* Llamado al formulario */}
-        <div className="mt-12 bg-gradient-to-r from-gray-900/50 to-transparent border-l-4 border-amber-500 pl-6">
-          <p className="text-gray-300 text-lg">
-            Preferís escribirnos por formulario? <br className="md:hidden" />
-            <strong className="text-white">Completalo y te respondemos en menos de 24 horas.</strong>
-          </p>
+        {/* Contenedor del Formulario (Estilo Panel Premium) */}
+        <div className="mt-16 rounded-2xl border border-[#243049] bg-[#121B2A] p-6 md:p-10">
+          <div className="mb-8 flex items-start gap-4 border-b border-[#243049] pb-6">
+            <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1F4FFF]/10 text-[#7C9BFF] md:flex">
+              <ArrowRight size={20} />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-[#E8EDF5] [font-family:var(--font-display)]">
+                Preferís escribirnos por formulario?
+              </h3>
+              <p className="mt-1 text-[#A5B1C4]">
+                Completá tus datos y te respondemos en menos de 24 horas hábiles.
+              </p>
+            </div>
+          </div>
+
+          {/* Aquí se renderiza tu componente de formulario */}
+          <div className="mt-2">
+            <FormContact />
+          </div>
         </div>
 
-        {/* Formulario */}
-        <div className="mt-10">
-          <FormContact />
-        </div>
-
-        {/* Nota final */}
-        <p className="text-gray-500 text-sm mt-8">
-          Sin compromiso • Respuesta garantizada • Próximos cupos en 7 días
+        {/* Nota final de confianza */}
+        <p className="mt-8 text-center text-sm text-[#8593A8]">
+          Sin compromiso • Respuesta garantizada • Próximos cupos de desarrollo disponibles en 7 días
         </p>
       </div>
     </section>

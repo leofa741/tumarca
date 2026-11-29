@@ -1,19 +1,24 @@
 import { notFound } from 'next/navigation';
-import { Playfair_Display } from 'next/font/google';
+import { Playfair_Display, Inter } from 'next/font/google';
 import Image from 'next/image';
 import Link from 'next/link';
 import posts from '@/lib/posts';
-import { ArrowLeft, Clock, Calendar, Sparkles } from 'lucide-react';
+import { ArrowLeft, Clock, Calendar, Share2 } from 'lucide-react';
 import type { Metadata } from 'next';
 import NewsletterCTA from '@/components/NewsletterCTA';
 import VisitTracker from '@/app/(marketing)/components/VisitTracker';
 import BlogPostTracker from '@/app/(marketing)/components/BlogPostTracker';
 import ShareButton from '@/app/(site)/blog/[slug]/ShareButton';
 
-
 const playfair = Playfair_Display({
   subsets: ['latin'],
   weight: ['400', '600', '700'],
+  variable: '--font-playfair',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
 });
 
 export function generateStaticParams() {
@@ -31,11 +36,11 @@ export async function generateMetadata({
   const post = posts.find((p) => p.slug === resolvedParams.slug);
 
   if (!post) {
-    return { title: 'Artículo no encontrado' };
+    return { title: 'Artículo no encontrado | TuMarca.ar' };
   }
 
   return {
-    title: `${post.title} | Tu Marca AR`,
+    title: `${post.title} | TuMarca.ar`,
     description: post.excerpt,
     openGraph: {
       title: post.title,
@@ -59,100 +64,96 @@ export default async function PostPage({
 
   return (
     <BlogPostTracker slug={resolvedParams.slug} title={post.title}>
-      <div className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-black text-white relative overflow-hidden">
+      <main className={`min-h-screen bg-[#0B111B] text-[#E8EDF5] overflow-x-hidden ${playfair.variable} ${inter.variable} [font-family:var(--font-inter)]`}>
         
-        {/* Background Effects Premium */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+        {/* Fondo limpio: luz ambiental superior consistente */}
+        <div className="fixed inset-0 pointer-events-none">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-[#1F4FFF]/5 rounded-full blur-[120px]" />
+        </div>
 
-        <article className="relative z-10 max-w-4xl mx-auto px-6 py-16 md:py-24">
-          
+        <article className="relative mx-auto max-w-3xl px-6 py-20 md:py-28">
           <VisitTracker pageName={`blog-post-${resolvedParams.slug}`} />
 
-          {/* Back Button */}
+          {/* Botón Volver: Sutil y funcional */}
           <Link
             href="/blog"
-            className="group inline-flex items-center gap-2 text-gray-400 hover:text-amber-400 text-sm font-medium mb-10 transition-all duration-300 hover:translate-x-1"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-[#8593A8] hover:text-[#7C9BFF] transition-colors mb-12"
           >
-            <div className="w-8 h-8 rounded-full bg-gray-800/50 border border-gray-700 flex items-center justify-center group-hover:border-amber-500/50 group-hover:bg-amber-500/10 transition-all">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#243049] bg-[#121B2A] transition-colors group-hover:border-[#7C9BFF]/50 group-hover:bg-[#1F4FFF]/10">
               <ArrowLeft size={16} />
             </div>
             Volver al blog
           </Link>
 
-          {/* Header */}
+          {/* Header del Artículo */}
           <header className="mb-10 text-center">
-            <div className="flex items-center justify-center gap-3 mb-6">
-              <span className="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500/10 to-purple-500/10 text-amber-400 border border-amber-500/20 text-xs font-bold px-4 py-1.5 rounded-full">
-                <Sparkles size={14} />
+            <div className="mb-6 flex flex-wrap items-center justify-center gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#243049] bg-[#121B2A] px-3 py-1 text-xs font-medium uppercase tracking-wider text-[#7C9BFF]">
                 {post.category}
               </span>
-              <span className="flex items-center gap-1.5 text-gray-500 text-sm">
+              <span className="flex items-center gap-1.5 text-xs text-[#8593A8]">
                 <Clock size={14} />
                 {post.readTime}
+                <span className="mx-1">•</span>
+                <Calendar size={14} />
+                {new Date(post.publishedAt).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })}
               </span>
             </div>
             
-            <h1 className={`${playfair.className} text-3xl md:text-5xl lg:text-6xl font-semibold text-white leading-[1.15] mb-6 bg-gradient-to-b from-white to-gray-400 bg-clip-text text-transparent`}>
+            <h1 className={`text-3xl font-bold leading-[1.15] tracking-tight text-white [font-family:var(--font-playfair)] md:text-5xl`}>
               {post.title}
             </h1>
-            
-            <div className="flex items-center justify-center gap-2 text-gray-500 text-sm">
-              <Calendar size={14} />
-              <span>Publicado el {new Date(post.publishedAt).toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-            </div>
           </header>
 
-          {/* Featured Image */}
-          <div className="relative w-full aspect-[4/3] md:aspect-[16/9] mb-12 rounded-3xl overflow-hidden border border-gray-700/50 shadow-2xl shadow-black/50 group">
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent to-transparent opacity-40 z-10" />
+          {/* Imagen Destacada */}
+          <div className="relative mb-12 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#243049] bg-[#121B2A]">
             <Image
               src={post.image}
               alt={post.title}
               fill
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              className="object-cover"
               sizes="(max-width: 768px) 100vw, (max-width: 1024px) 80vw, 60vw"
               priority
             />
           </div>
 
-          {/* Article Content - Premium Prose Styling */}
+          {/* Contenido del Artículo: Tipografía optimizada para lectura prolongada */}
           <div
-            className="prose prose-invert prose-lg max-w-none 
-              prose-headings:font-semibold prose-headings:text-white prose-headings:mb-4 prose-headings:mt-10
-              prose-p:text-gray-300 prose-p:leading-relaxed prose-p:mb-6
-              prose-a:text-amber-400 prose-a:no-underline hover:prose-a:underline prose-a:transition-colors
-              prose-strong:text-white prose-strong:font-semibold
-              prose-blockquote:border-l-amber-500 prose-blockquote:bg-gray-900/50 prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:rounded-r-xl prose-blockquote:text-gray-300 prose-blockquote:italic
-              prose-code:bg-gray-800 prose-code:text-amber-300 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md
-              prose-pre:bg-gray-900 prose-pre:border prose-pre:border-gray-700 prose-pre:rounded-xl"
+            className="prose prose-invert prose-lg max-w-none
+              prose-headings:font-bold prose-headings:text-white prose-headings:mt-10 prose-headings:mb-4 prose-headings:[font-family:var(--font-playfair)]
+              prose-p:text-[#CBD5E3] prose-p:leading-relaxed prose-p:mb-6
+              prose-a:text-[#7C9BFF] prose-a:no-underline hover:prose-a:text-[#3B63FF] hover:prose-a:underline prose-a:transition-colors
+              prose-strong:text-[#E8EDF5] prose-strong:font-semibold
+              prose-blockquote:border-l-4 prose-blockquote:border-[#1F4FFF] prose-blockquote:bg-[#121B2A] prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:rounded-r-lg prose-blockquote:text-[#A5B1C4] prose-blockquote:italic
+              prose-code:bg-[#121B2A] prose-code:text-[#7C9BFF] prose-code:border prose-code:border-[#243049] prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-[''] prose-code:after:content-['']
+              prose-pre:bg-[#121B2A] prose-pre:border prose-pre:border-[#243049] prose-pre:rounded-xl prose-pre:p-4"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
 
-          {/* Share / Actions Bar (AHORA FUNCIONAL) */}
-          <div className="mt-12 pt-8 border-t border-gray-800 flex items-center justify-between">
-            <span className="text-gray-500 text-sm">¿Te resultó útil?</span>
+          {/* Barra de Acciones / Compartir */}
+          <div className="mt-12 flex items-center justify-between border-t border-[#243049] pt-8">
+            <span className="text-sm text-[#8593A8]">¿Te resultó útil este artículo?</span>
             <ShareButton title={post.title} />
           </div>
 
-          {/* Newsletter CTA in Premium Card */}
+          {/* Newsletter CTA: Estilo tarjeta limpia */}
           <div className="mt-16">
-            <div className="relative bg-gray-900/60 backdrop-blur-xl rounded-3xl border border-gray-700/50 p-8 md:p-12 text-center overflow-hidden group hover:border-amber-500/50 transition-all duration-500">
-              <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 via-transparent to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="relative z-10">
-                <h3 className={`${playfair.className} text-2xl md:text-3xl font-semibold text-white mb-4`}>
-                  ¿Te sirvió este artículo?
-                </h3>
-                <p className="text-gray-400 mb-8 max-w-lg mx-auto">
-                  Suscríbete y recibí cada semana estrategias prácticas para potenciar tu marca, directo a tu bandeja de entrada.
-                </p>
+            <div className="rounded-2xl border border-[#243049] bg-[#121B2A] p-8 text-center md:p-12">
+              <Share2 className="mx-auto mb-4 text-[#7C9BFF]" size={32} />
+              <h3 className={`text-2xl font-bold text-white [font-family:var(--font-playfair)] md:text-3xl mb-3`}>
+                ¿Te sirvió este contenido?
+              </h3>
+              <p className="mx-auto mb-8 max-w-md text-[#A5B1C4]">
+                Suscríbete y recibe cada semana estrategias prácticas de desarrollo y marketing digital, directo a tu bandeja de entrada.
+              </p>
+              <div className="mx-auto max-w-md">
                 <NewsletterCTA />
               </div>
             </div>
           </div>
 
         </article>
-      </div>
+      </main>
     </BlogPostTracker>
   );
 }
