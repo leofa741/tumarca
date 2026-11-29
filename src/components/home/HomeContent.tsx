@@ -102,6 +102,7 @@ export default function HomeContent() {
 
                     {/* 4. Contenido del Hero */}
                     <div className="relative z-10 mx-auto max-w-5xl px-6 text-center pt-20">
+                        <br/>
                         <div className="inline-flex items-center gap-2 rounded-full border border-[#243049] bg-[#121B2A]/80 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-[#7C9BFF] backdrop-blur-sm mb-8">
                             <span className="relative flex h-2 w-2">
                                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3DD598] opacity-75"></span>
