@@ -112,24 +112,14 @@ export default function MLForBusinessPage() {
     minReadTime: 4000,
     onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Beneficios'); }
   });
-  const { ref: errorsRef } = useSectionTracker({ 
-    sectionId: 'errores-ml', 
-    sectionName: 'ML - Errores Comunes', 
-    minReadTime: 4000,
-    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Errores Comunes'); }
-  });
+
   const { ref: processRef } = useSectionTracker({ 
     sectionId: 'proceso-ml', 
     sectionName: 'ML - Proceso', 
     minReadTime: 4000,
     onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Proceso'); }
   });
-  const { ref: socialProofRef } = useSectionTracker({ 
-    sectionId: 'prueba-social-ml', 
-    sectionName: 'ML - Prueba Social', 
-    minReadTime: 4000,
-    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Prueba Social'); }
-  });
+
   const { ref: platformRef } = useSectionTracker({ 
     sectionId: 'plataforma-ml', 
     sectionName: 'ML - Plataforma', 
@@ -142,12 +132,7 @@ export default function MLForBusinessPage() {
     minReadTime: 4000,
     onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Sectores'); }
   });
-  const { ref: guaranteeRef } = useSectionTracker({ 
-    sectionId: 'garantia-ml', 
-    sectionName: 'ML - Garantía', 
-    minReadTime: 4000,
-    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: ML - Garantía'); }
-  });
+
   const { ref: ctaRef } = useSectionTracker({ 
     sectionId: 'cta-ml', 
     sectionName: 'ML - CTA', 
@@ -435,7 +420,7 @@ export default function MLForBusinessPage() {
       </section>
 
       {/* ERRORES COMUNES */}
-      <section ref={errorsRef} className="relative container mx-auto px-6 py-16 mb-24">
+      <section  className="relative container mx-auto px-6 py-16 mb-24">
         <motion.div 
           className="max-w-5xl mx-auto bg-gradient-to-br from-red-900/20 to-gray-900 rounded-3xl p-8 md:p-12 border border-red-500/20"
           initial={{ opacity: 0, y: 30 }}
@@ -548,7 +533,7 @@ export default function MLForBusinessPage() {
       </section>
 
       {/* PRUEBA SOCIAL + TESTIMONIO */}
-      <section ref={socialProofRef} className="relative container mx-auto px-6 py-16 mb-24">
+      <section  className="relative container mx-auto px-6 py-16 mb-24">
         <motion.div 
           className="max-w-5xl mx-auto bg-gradient-to-br from-white/5 to-white/[0.02] rounded-3xl p-8 md:p-12 border border-white/10"
           initial={{ opacity: 0, y: 30 }}
@@ -763,7 +748,7 @@ export default function MLForBusinessPage() {
       </section>
 
       {/* GARANTÍA */}
-      <section ref={guaranteeRef} className="relative container mx-auto px-6 py-16 mb-20">
+      <section  className="relative container mx-auto px-6 py-16 mb-20">
         <motion.div 
           className="max-w-4xl mx-auto bg-gradient-to-br from-green-900/20 to-gray-900 rounded-3xl p-8 md:p-12 border border-green-500/20 text-center"
           initial={{ opacity: 0, y: 30 }}

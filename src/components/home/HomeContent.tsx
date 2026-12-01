@@ -79,24 +79,14 @@ export default function HomeContent() {
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Hero'); }
     });
-    const { ref: refEnfoque } = useSectionTracker({ 
-        sectionId: 'enfoque', 
-        sectionName: 'Inicio - Enfoque',
-        minReadTime: 3000,
-        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Enfoque'); }
-    });
+  
     const { ref: refSoluciones } = useSectionTracker({ 
         sectionId: 'soluciones', 
         sectionName: 'Inicio - Soluciones',
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Soluciones'); }
     });
-    const { ref: refProblemas } = useSectionTracker({ 
-        sectionId: 'problemas', 
-        sectionName: 'Inicio - Problemas',
-        minReadTime: 3000,
-        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Problemas'); }
-    });
+ 
     const { ref: refCasos } = useSectionTracker({ 
         sectionId: 'casos', 
         sectionName: 'Inicio - Casos',
@@ -115,12 +105,7 @@ export default function HomeContent() {
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Proceso'); }
     });
-    const { ref: refFaqs } = useSectionTracker({ 
-        sectionId: 'faqs', 
-        sectionName: 'Inicio - FAQs',
-        minReadTime: 3000,
-        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - FAQs'); }
-    });
+  
     const { ref: refCta } = useSectionTracker({ 
         sectionId: 'cta', 
         sectionName: 'Inicio - CTA',
@@ -198,7 +183,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* SECCIÓN: NUESTRO ENFOQUE */}
-                <section ref={refEnfoque} className="border-b border-[#243049] bg-[#121B2A] px-6 py-16">
+                <section  className="border-b border-[#243049] bg-[#121B2A] px-6 py-16">
                     <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
                         {[
                             { icon: ShieldCheck, title: 'Control Total', desc: 'Tus datos no dependen de terceros ni de suscripciones mensuales a software genérico.' },
@@ -257,7 +242,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* PROBLEMAS QUE RESOLVEMOS */}
-                <section ref={refProblemas} className="border-y border-[#243049] bg-[#121B2A] px-6 py-20">
+                <section  className="border-y border-[#243049] bg-[#121B2A] px-6 py-20">
                     <div className="mx-auto max-w-6xl">
                         <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">¿Tu operación se siente así?</h2>
                         <ul className="mt-8 grid gap-4 md:grid-cols-2">
@@ -338,7 +323,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* PREGUNTAS FRECUENTES */}
-                <section ref={refFaqs} className="border-t border-[#243049] bg-[#121B2A] px-6 py-20">
+                <section  className="border-t border-[#243049] bg-[#121B2A] px-6 py-20">
                     <div className="mx-auto max-w-3xl">
                         <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Preguntas frecuentes</h2>
                         <div className="mt-8 divide-y divide-[#1D2740] border-y border-[#1D2740]">

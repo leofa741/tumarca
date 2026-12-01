@@ -45,12 +45,7 @@ export default function TurismoAccessControlPage() {
     onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: Turismo - Características'); }
   });
   
-  const { ref: comparisonRef } = useSectionTracker({ 
-    sectionId: 'comparacionTurismo', 
-    sectionName: 'Turismo - Comparación', 
-    minReadTime: 4000,
-    onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Leído: Turismo - Comparación'); }
-  });
+  
   
   const { ref: faqRef } = useSectionTracker({ 
     sectionId: 'faqTurismo', 
@@ -207,7 +202,7 @@ export default function TurismoAccessControlPage() {
       </section>
 
       {/* COMPARACIÓN: Antes vs Después (Sin colores chillones) */}
-      <section ref={comparisonRef} className="relative mx-auto max-w-5xl px-6 py-20">
+      <section  className="relative mx-auto max-w-5xl px-6 py-20">
         <div className="mb-12 text-center">
           <h2 className="text-3xl font-bold tracking-tight text-white [font-family:var(--font-playfair)] md:text-4xl">
             De la gestión manual a la <span className="text-[#7C9BFF]">automatización</span>

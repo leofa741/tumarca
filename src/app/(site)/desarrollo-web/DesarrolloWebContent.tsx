@@ -20,14 +20,7 @@ export default function DesarrolloWebContent() {
         sectionName: 'Desarrollo Web - Servicios',
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - Servicios'); }
-    });
-
-    const { ref: refEstandares } = useSectionTracker({
-        sectionId: 'estandares-dw',
-        sectionName: 'Desarrollo Web - Estándares',
-        minReadTime: 3000,
-        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - Estándares'); }
-    });
+    }    );
 
     const { ref: refProceso } = useSectionTracker({
         sectionId: 'proceso-dw',
@@ -36,12 +29,7 @@ export default function DesarrolloWebContent() {
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - Proceso'); }
     });
 
-    const { ref: refCta } = useSectionTracker({
-        sectionId: 'cta-dw',
-        sectionName: 'Desarrollo Web - CTA',
-        minReadTime: 3000,
-        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Desarrollo Web - CTA'); }
-    });
+   
 
     return (
         <main className="min-h-screen bg-[#0B111B] text-[#E8EDF5]">
@@ -120,7 +108,7 @@ export default function DesarrolloWebContent() {
             </section>
 
             {/* ESTÁNDARES DE CALIDAD */}
-            <section ref={refEstandares} className="relative border-y border-[#243049] bg-[#121B2A] px-6 py-20">
+            <section  className="relative border-y border-[#243049] bg-[#121B2A] px-6 py-20">
                 <div className="mx-auto max-w-6xl">
                     <div className="grid md:grid-cols-2 gap-12 items-center">
                         <div>
@@ -183,7 +171,7 @@ export default function DesarrolloWebContent() {
             </section>
 
             {/* CTA FINAL */}
-            <section ref={refCta} className="relative mx-auto max-w-4xl px-6 py-20">
+            <section  className="relative mx-auto max-w-4xl px-6 py-20">
                 <div className="rounded-2xl border border-[#243049] bg-[#121B2A] p-8 md:p-12 text-center">
                     <h2 className="text-3xl font-bold text-white [font-family:var(--font-playfair)] md:text-4xl mb-4">
                         ¿Listo para profesionalizar tu presencia digital?
