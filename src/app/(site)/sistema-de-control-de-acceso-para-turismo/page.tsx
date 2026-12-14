@@ -157,8 +157,8 @@ export default function TurismoAccessControlPage() {
             className="relative rounded-2xl border border-[#243049] bg-[#121B2A] p-6 md:p-8 shadow-2xl"
           >
             <div className="mb-6 text-center">
-              <h3 className="text-xl font-bold text-[#E8EDF5] mb-2">Calculá tu ahorro operativo</h3>
-              <p className="text-sm text-[#A5B1C4]">Dejanos tus datos y te enviamos una estimación de ROI sin compromiso.</p>
+              <h3 className="text-xl font-bold text-[#E8EDF5] mb-2">Automatizá el check-in </h3>
+              <p className="text-sm text-[#A5B1C4]">Dejanos tus datos y te contactaremos pronto</p>
             </div>
             <FormContactLanding />
             <p className="mt-4 flex items-center justify-center gap-2 text-xs text-[#8593A8]">
@@ -292,7 +292,7 @@ export default function TurismoAccessControlPage() {
             ¿Listo para modernizar tu propiedad?
           </h2>
           <p className="text-[#A5B1C4] max-w-2xl mx-auto mb-8 text-lg">
-            Agenda una demo de 15 minutos. Te mostramos el sistema en acción y calculamos tu ahorro estimado.
+            Agenda una demo de 15 minutos. Te mostramos el sistema en acción .
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
