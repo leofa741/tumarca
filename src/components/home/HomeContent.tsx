@@ -1,6 +1,6 @@
 'use client';
 
-import { Bricolage_Grotesque, Inter } from 'next/font/google';
+import { IBM_Plex_Sans, Inter } from 'next/font/google';
 import { ArrowRight, MessageCircle, FileText, ClipboardList, Package, Wallet, Building2, Users, BarChart3, Check, ChevronDown, ShieldCheck, Zap, Layers, Play } from 'lucide-react';
 import SchemaMarkup from '../SchemaMarkup';
 
@@ -8,7 +8,14 @@ import { trackClick } from '@/lib/trackClick';
 import { useSectionTracker } from '@/app/(marketing)/components/useSectionTracker';
 import VisitTracker from '@/app/(marketing)/components/VisitTracker';
 
-const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display' });
+
+
+const display = IBM_Plex_Sans({ 
+  subsets: ['latin'], 
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-display',
+  display: 'swap',
+});
 const body = Inter({ subsets: ['latin'], variable: '--font-body' });
 
 const WA = (msg: string) => `https://wa.me/5491141461312?text=${encodeURIComponent(msg)}`;
@@ -130,8 +137,7 @@ export default function HomeContent() {
                     </video>
 
                     <div className="absolute inset-0 bg-gradient-to-b from-[#0B111B]/70 via-[#0B111B]/80 to-[#0B111B]" />
-                    <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-
+                    
                     <div className="relative z-10 mx-auto max-w-5xl px-6 text-center pt-20">
                         <br/>
                         <div className="inline-flex items-center gap-2 rounded-full border border-[#243049] bg-[#121B2A]/80 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-[#7C9BFF] backdrop-blur-sm mb-8">
@@ -142,8 +148,8 @@ export default function HomeContent() {
                             Desarrollo de Software & Soluciones Digitales
                         </div>
     
-                {/* VisitTracker marca la entrada del visitante a la página apenas se monta */}
-                <VisitTracker pageName="Home" />
+                          {/* VisitTracker marca la entrada del visitante a la página apenas se monta */}
+                    <VisitTracker pageName="Home" />
 
                         <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white [font-family:var(--font-display)] md:text-6xl lg:text-7xl">
                             Tecnología a medida que{' '}
