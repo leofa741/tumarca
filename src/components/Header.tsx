@@ -73,9 +73,7 @@ export default function Header() {
               alt="TuMarca.AR Logo"
               className="transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="text-lg font-bold tracking-tight text-[#E8EDF5] hidden sm:block [font-family:var(--font-display)]">
-              TuMarca<span className="text-[#7C9BFF]">.ar</span>
-            </span>
+           
           </Link>
 
           {/* Navegación Desktop: Minimalista y legible */}
