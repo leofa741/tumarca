@@ -67,11 +67,11 @@ export default function Header() {
           <Link href="/" className="relative z-10 flex items-center gap-3 group">
             <Image
               src="/marca-2-ar-removebg.png"
-              width={45}
-              height={45}
+              width={55}
+              height={55}
               priority
               alt="TuMarca.AR Logo"
-              className="transition-transform duration-300 group-hover:scale-105"
+              className="transition-transform duration-300 group-hover:scale-285"
             />
            
           </Link>
