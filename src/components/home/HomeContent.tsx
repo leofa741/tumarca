@@ -7,6 +7,8 @@ import SchemaMarkup from '../SchemaMarkup';
 import { trackClick } from '@/lib/trackClick';
 import { useSectionTracker } from '@/app/(marketing)/components/useSectionTracker';
 import VisitTracker from '@/app/(marketing)/components/VisitTracker';
+import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 
 
 
@@ -19,6 +21,55 @@ const display = IBM_Plex_Sans({
 const body = Inter({ subsets: ['latin'], variable: '--font-body' });
 
 const WA = (msg: string) => `https://wa.me/5491141461312?text=${encodeURIComponent(msg)}`;
+
+
+// Componente de partículas SSR-safe
+function ParticleBackground({ count = 20 }: { count?: number }) {
+  const [particles, setParticles] = useState<Array<{ id: number; x: number; y: number; duration: number; delay: number }>>([]);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+    setParticles(
+      Array.from({ length: count }, (_, i) => ({
+        id: i,
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+        duration: Math.random() * 10 + 10,
+        delay: Math.random() * 5
+      }))
+    );
+  }, [count]);
+
+  if (!isClient) return null;
+
+  return (
+    <>
+      {particles.map((p) => (
+        <motion.div
+          key={p.id}
+          className="absolute w-1 h-1 bg-blue-400/30 rounded-full"
+          style={{ 
+            left: `${p.x}%`, 
+            top: `${p.y}%`,
+            willChange: "transform, opacity"
+          }}
+          initial={{ opacity: 0, y: 0 }}
+          animate={{
+            y: [0, -100, -200],
+            opacity: [0, 0.6, 0],
+          }}
+          transition={{
+            duration: p.duration,
+            repeat: Infinity,
+            delay: p.delay,
+            ease: "linear"
+          }}
+        />
+      ))}
+    </>
+  );
+}
 
 // ---------- CONTENIDO ----------
 const problems = [
