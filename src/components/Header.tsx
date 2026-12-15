@@ -71,7 +71,7 @@ export default function Header() {
               height={55}
               priority
               alt="TuMarca.AR Logo"
-              className="transition-transform duration-300 group-hover:scale-185"
+              className="transition-transform duration-300 group-hover:scale-145"
             />
            
           </Link>
