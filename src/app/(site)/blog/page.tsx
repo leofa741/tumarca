@@ -9,7 +9,7 @@ import VisitTracker from '@/app/(marketing)/components/VisitTracker';
 import ContactCTA from '@/components/ContactCTA';
 import PostCover from '@/components/blog/PostCover';
 import { CATEGORY_META } from '@/components/blog/categories';
-import { ScrollToFilter } from '@/components/ScrollToFilter';
+import { ScrollToFilter } from './ScrollToFilter';
 
 const display = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-display' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
