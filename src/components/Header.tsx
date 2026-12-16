@@ -106,7 +106,7 @@ export default function Header() {
               href="https://wa.me/5491141461312?text=Hola,%20me%20gustaría%20consultar%20por%20sus%20servicios."
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-4 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3B63FF]"
+              className="ml-4 inline-flex items-center gap-2 rounded-lg bg-[#C6F24E] px-4 py-2.5 text-sm font-semibold text-[#0B111B] transition-colors hover:bg-[#25D366] hover:text-white"
             >
               <MessageCircle size={16} />
               <span>WhatsApp</span>
