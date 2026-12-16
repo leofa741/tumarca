@@ -7,8 +7,7 @@ import SchemaMarkup from '../SchemaMarkup';
 import { trackClick } from '@/lib/trackClick';
 import { useSectionTracker } from '@/app/(marketing)/components/useSectionTracker';
 import VisitTracker from '@/app/(marketing)/components/VisitTracker';
-import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+
 
 
 
@@ -23,53 +22,6 @@ const body = Inter({ subsets: ['latin'], variable: '--font-body' });
 const WA = (msg: string) => `https://wa.me/5491141461312?text=${encodeURIComponent(msg)}`;
 
 
-// Componente de partículas SSR-safe
-function ParticleBackground({ count = 20 }: { count?: number }) {
-  const [particles, setParticles] = useState<Array<{ id: number; x: number; y: number; duration: number; delay: number }>>([]);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-    setParticles(
-      Array.from({ length: count }, (_, i) => ({
-        id: i,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        duration: Math.random() * 10 + 10,
-        delay: Math.random() * 5
-      }))
-    );
-  }, [count]);
-
-  if (!isClient) return null;
-
-  return (
-    <>
-      {particles.map((p) => (
-        <motion.div
-          key={p.id}
-          className="absolute w-1 h-1 bg-blue-400/30 rounded-full"
-          style={{ 
-            left: `${p.x}%`, 
-            top: `${p.y}%`,
-            willChange: "transform, opacity"
-          }}
-          initial={{ opacity: 0, y: 0 }}
-          animate={{
-            y: [0, -100, -200],
-            opacity: [0, 0.6, 0],
-          }}
-          transition={{
-            duration: p.duration,
-            repeat: Infinity,
-            delay: p.delay,
-            ease: "linear"
-          }}
-        />
-      ))}
-    </>
-  );
-}
 
 // ---------- CONTENIDO ----------
 const problems = [
@@ -145,24 +97,14 @@ export default function HomeContent() {
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Soluciones'); }
     });
  
-    const { ref: refCasos } = useSectionTracker({ 
-        sectionId: 'casos', 
-        sectionName: 'Inicio - Casos',
-        minReadTime: 3000,
-        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Casos'); }
-    });
+
     const { ref: refModulos } = useSectionTracker({ 
         sectionId: 'modulos', 
         sectionName: 'Inicio - Módulos',
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Módulos'); }
     });
-    const { ref: refProceso } = useSectionTracker({ 
-        sectionId: 'proceso', 
-        sectionName: 'Inicio - Proceso',
-        minReadTime: 3000,
-        onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Proceso'); }
-    });
+
   
     const { ref: refCta } = useSectionTracker({ 
         sectionId: 'cta', 
@@ -258,45 +200,123 @@ export default function HomeContent() {
                     </div>
                 </section>
 
-                {/* DEMO / PRUEBA DE VALOR */}
-                <section id="soluciones" ref={refSoluciones} className="mx-auto max-w-5xl px-6 py-20">
-                    <div className="mb-10 text-center md:text-left">
-                        <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Así se ve el orden en tu operación</h2>
-                        <p className="mt-3 text-[#A5B1C4]">Un ejemplo real de cómo un sistema a medida elimina la incertidumbre de los movimientos de stock.</p>
-                    </div>
-                    
-                    <figure aria-label="Ejemplo de bitácora de stock" className="rounded-2xl border border-[#243049] bg-[#121B2A] p-6 shadow-2xl shadow-black/40 md:p-8">
-                        <figcaption className="mb-6 flex items-baseline justify-between border-b border-[#1D2740] pb-4">
-                            <div className="flex items-center gap-3">
-                                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1F4FFF]/20 text-[#7C9BFF]">
-                                    <Package size={18} />
+
+{/* DEMO / PRUEBA DE VALOR */}
+<section id="soluciones" ref={refSoluciones} className="mx-auto max-w-5xl px-6 py-20">
+    <div className="mb-10 text-center md:text-left">
+        <span className="mb-3 inline-block rounded-full border border-[#243049] bg-[#121B2A] px-3 py-1 text-xs font-medium text-[#8593A8]">
+            Ejemplo real · Panadería "Don Julio"
+        </span>
+        <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">
+            Así se ve un día cualquiera en tu depósito
+        </h2>
+        <p className="mt-3 max-w-2xl text-[#A5B1C4]">
+            Sin planillas de Excel, sin cuadernos perdidos. Cada movimiento queda registrado con quién lo hizo, por qué y a qué hora.
+        </p>
+    </div>
+
+    <figure
+        aria-label="Ejemplo de bitácora de stock"
+        className="rounded-2xl border border-[#243049] bg-[#121B2A] shadow-2xl shadow-black/40"
+    >
+        {/* Barra superior tipo app real */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1D2740] px-6 py-4">
+            <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1F4FFF]/20 text-[#7C9BFF]">
+                    <Package size={18} />
+                </div>
+                <div>
+                    <p className="text-sm font-semibold text-white">Movimientos de hoy</p>
+                    <p className="text-xs text-[#8593A8]">Miércoles 16 de diciembre · Depósito central</p>
+                </div>
+            </div>
+            <div className="flex items-center gap-2">
+                <span className="flex items-center gap-1.5 rounded-full bg-[#3DD598]/10 px-2.5 py-1 text-xs font-medium text-[#3DD598]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#3DD598] animate-pulse" />
+                    En vivo
+                </span>
+                <span className="rounded-md border border-[#243049] bg-[#0D1422] px-2.5 py-1 text-xs text-[#A5B1C4]">
+                    Filtrar: Todos
+                </span>
+            </div>
+        </div>
+
+        {/* Tabla con datos reales */}
+        <div className="overflow-x-auto px-6 pb-2 pt-4 md:px-8">
+            <table className="w-full text-left text-sm">
+                <thead>
+                    <tr className="border-b border-[#1D2740] text-xs uppercase tracking-wider text-[#8593A8]">
+                        <th className="pb-3 font-medium">Hora</th>
+                        <th className="pb-3 font-medium">Movimiento</th>
+                        <th className="hidden pb-3 font-medium sm:table-cell">Producto</th>
+                        <th className="hidden pb-3 font-medium md:table-cell">Responsable</th>
+                        <th className="pb-3 text-right font-medium">Cantidad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {ledger.map(([when, kind, item, qty, user, note], idx) => (
+                        <tr
+                            key={idx}
+                            className="border-b border-[#1D2740]/60 transition-colors hover:bg-[#1F4FFF]/5 last:border-b-0"
+                        >
+                            <td className="py-3.5 pr-4 font-mono text-xs text-[#8593A8] whitespace-nowrap">
+                                {when}
+                            </td>
+                            <td className="py-3.5 pr-4">
+                                <div className="font-medium text-[#E8EDF5]">{kind}</div>
+                                {note && (
+                                    <div className="mt-0.5 text-xs text-[#8593A8] italic">
+                                        "{note}"
+                                    </div>
+                                )}
+                            </td>
+                            <td className="hidden py-3.5 pr-4 text-[#A5B1C4] sm:table-cell">
+                                {item}
+                            </td>
+                            <td className="hidden py-3.5 pr-4 md:table-cell">
+                                <div className="flex items-center gap-2">
+                                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1F4FFF]/15 text-[10px] font-semibold text-[#7C9BFF]">
+                                        {user?.[0] ?? "?"}
+                                    </span>
+                                    <span className="text-[#A5B1C4]">{user}</span>
                                 </div>
-                                <span className="font-semibold text-white">Bitácora de auditoría</span>
-                            </div>
-                            <span className="text-xs font-medium uppercase tracking-wider text-[#8593A8]">Vista del sistema</span>
-                        </figcaption>
-                        <div className="overflow-x-auto">
-                            <table className="w-full text-left text-sm">
-                                <tbody>
-                                    {ledger.map(([when, kind, item, qty], idx) => (
-                                        <tr key={idx} className="border-t border-[#1D2740] transition-colors hover:bg-[#1F4FFF]/5">
-                                            <td className="py-3 pr-4 text-[#8593A8] font-mono text-xs">{when}</td>
-                                            <td className="py-3 pr-4 font-medium text-[#E8EDF5]">{kind}</td>
-                                            <td className="hidden py-3 pr-4 text-[#A5B1C4] sm:table-cell">{item}</td>
-                                            <td className={`py-3 text-right font-bold tabular-nums ${qty.startsWith('+') ? 'text-[#3DD598]' : 'text-[#E8EDF5]'}`}>
-                                                {qty}
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                        <p className="mt-4 flex items-center gap-2 border-t border-[#1D2740] pt-4 text-sm text-[#A5B1C4]">
-                            <Check size={16} className="text-[#3DD598]" />
-                            Trazabilidad completa: cada movimiento queda registrado con fecha, motivo y responsable.
-                        </p>
-                    </figure>
-                </section>
+                            </td>
+                            <td
+                                className={`py-3.5 text-right font-bold tabular-nums ${
+                                    qty.startsWith('+')
+                                        ? 'text-[#3DD598]'
+                                        : qty.startsWith('−')
+                                        ? 'text-[#E8EDF5]'
+                                        : 'text-[#F5B84F]'
+                                }`}
+                            >
+                                {qty}
+                                {qty.startsWith('±') && (
+                                    <span className="ml-1 text-[10px] font-medium uppercase text-[#F5B84F]">
+                                        Ajuste
+                                    </span>
+                                )}
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+
+        {/* Footer tipo app: resumen del día */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1D2740] bg-[#0D1422]/40 px-6 py-4 text-sm md:px-8">
+            <p className="flex items-center gap-2 text-[#A5B1C4]">
+                <Check size={16} className="text-[#3DD598]" />
+                <span>
+                    <strong className="text-white">14 movimientos</strong> registrados hoy · Última sync hace 2 min
+                </span>
+            </p>
+            <button className="text-xs font-medium text-[#7C9BFF] hover:text-[#9BB3FF] transition-colors">
+                Ver bitácora completa →
+            </button>
+        </div>
+    </figure>
+</section>
 
                 {/* PROBLEMAS QUE RESOLVEMOS */}
                 <section  className="border-y border-[#243049] bg-[#121B2A] px-6 py-20">
@@ -319,7 +339,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* CASOS DE ÉXITO */}
-                <section id="casos" ref={refCasos} className="mx-auto max-w-6xl px-6 py-20">
+                <section id="casos"  className="mx-auto max-w-6xl px-6 py-20">
                     <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Proyectos que ya están generando impacto</h2>
                     <div className="mt-10 grid gap-8 lg:grid-cols-2">
                         {cases.map((c) => (
@@ -364,7 +384,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* PROCESO DE TRABAJO */}
-                <section id="proceso" ref={refProceso} className="mx-auto max-w-6xl px-6 py-20">
+                <section id="proceso"  className="mx-auto max-w-6xl px-6 py-20">
                     <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Metodología de trabajo</h2>
                     <ol className="mt-10 grid gap-8 md:grid-cols-4">
                         {steps.map((s, i) => (
