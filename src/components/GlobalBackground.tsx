@@ -11,12 +11,12 @@ export default function GlobalBackground() {
   useEffect(() => {
     setIsClient(true);
     setParticles(
-      Array.from({ length: 25 }, (_, i) => ({
+      Array.from({ length: 65 }, (_, i) => ({ // Generar 65 partículas
         id: i,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        duration: Math.random() * 15 + 10,
-        delay: Math.random() * 5
+        x: Math.random() * 100, // Posición horizontal aleatoria
+        y: Math.random() * 100, // Posición vertical aleatoria
+        duration: Math.random() * 15 + 10, // Duración aleatoria entre 10 y 25 segundos
+        delay: Math.random() * 5 // Retraso aleatorio
       }))
     );
   }, []);
