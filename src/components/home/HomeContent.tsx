@@ -313,7 +313,7 @@ export default function HomeContent() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => trackClick('whatsapp_click', 'cta_final', 'Agendar reunión')}
-                                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1F4FFF] px-8 py-4 text-base font-semibold text-white shadow-lg shadow-[#1F4FFF]/20 transition-all hover:bg-[#3B63FF] hover:shadow-[#1F4FFF]/40"
+                                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C6F24E] px-8 py-4 text-base font-semibold text-[#0B111B] shadow-lg shadow-[#1F4FFF]/20 transition-all hover:bg-[#25D366] hover:shadow-[#1F4FFF]/40 hover:text-white"
                             >
                                 <MessageCircle size={20} /> Agendar una reunión
                             </a>
@@ -334,7 +334,7 @@ export default function HomeContent() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackClick('mobile_cta_click', 'floating_cta', 'WhatsApp')}
-                    className="fixed inset-x-6 bottom-2 z-40 flex items-center justify-center gap-2 rounded-lg bg-[#1F4FFF] py-4 font-semibold text-white shadow-xl shadow-[#1F4FFF]/30 md:hidden"
+                    className="fixed inset-x-6 bottom-2 z-40 flex items-center justify-center gap-2 rounded-lg bg-[#25D366] py-4 font-semibold text-[#ffffff] shadow-xl shadow-[#1F4FFF]/30 md:hidden"
                 >
                     <MessageCircle size={20} /> Consultar por WhatsApp
                 </a>
