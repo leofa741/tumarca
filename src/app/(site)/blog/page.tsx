@@ -1,4 +1,3 @@
-// app/(site)/blog/page.tsx
 import Link from 'next/link';
 import { IBM_Plex_Sans, Inter } from 'next/font/google';
 import { ArrowRight, ArrowUpRight, Clock, Stethoscope, Building2, Truck } from 'lucide-react';
@@ -10,6 +9,7 @@ import VisitTracker from '@/app/(marketing)/components/VisitTracker';
 import ContactCTA from '@/components/ContactCTA';
 import PostCover from '@/components/blog/PostCover';
 import { CATEGORY_META } from '@/components/blog/categories';
+import { ScrollToFilter } from '@/components/ScrollToFilter';
 
 const display = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-display' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
@@ -56,6 +56,9 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
       className={`relative isolate min-h-screen overflow-x-hidden bg-[#070B12] text-[#E8EDF5] ${display.variable} ${inter.variable} [font-family:var(--font-inter)]`}
     >
       <VisitTracker pageName="blog" />
+      
+      {/* Componente que maneja el scroll suave al cambiar el filtro */}
+      <ScrollToFilter />
 
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[700px] opacity-[0.07] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]" />
       <div className="pointer-events-none absolute -left-40 top-0 -z-10 h-[550px] w-[550px] rounded-full bg-[#1F4FFF]/25 blur-[140px]" />
@@ -95,90 +98,93 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
           ))}
         </nav>
 
-        {!featured && (
-          <p className="py-16 text-center text-[#8593A8]">Todavía no hay artículos en este tema.</p>
-        )}
+        {/* CONTENEDOR DE RESULTADOS CON ID PARA EL SCROLL */}
+        <div id="resultados-blog" className="scroll-mt-32 md:scroll-mt-40">
+          {!featured && (
+            <p className="py-16 text-center text-[#8593A8]">Todavía no hay artículos en este tema.</p>
+          )}
 
-        {/* DESTACADO */}
-        {featured && (
-          <Link href={`/blog/${featured.slug}`} className="group mb-12 block">
-            <article className="grid overflow-hidden rounded-[2rem] border-2 border-[#070B12] bg-[#1F4FFF] shadow-[10px_10px_0_#C6F24E] transition-all duration-300 hover:-translate-y-1 hover:shadow-[14px_14px_0_#C6F24E] lg:grid-cols-[1.15fr_0.85fr]">
-              <div className="relative h-64 overflow-hidden lg:h-full lg:min-h-[440px]">
-                <PostCover
-                  post={featured}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="flex flex-col justify-between gap-10 p-7 md:p-10">
-                <span className="w-fit rounded-full bg-[#070B12] px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-[#C6F24E]">
-                  {featured.category}
-                </span>
-                <div>
-                  <h2 className="text-3xl font-bold leading-[1.05] tracking-tight text-white [font-family:var(--font-display)] md:text-4xl">
-                    {featured.title}
-                  </h2>
-                  <p className="mt-5 leading-relaxed text-white/80">{featured.excerpt}</p>
+          {/* DESTACADO */}
+          {featured && (
+            <Link href={`/blog/${featured.slug}`} className="group mb-12 block">
+              <article className="grid overflow-hidden rounded-[2rem] border-2 border-[#070B12] bg-[#1F4FFF] shadow-[10px_10px_0_#C6F24E] transition-all duration-300 hover:-translate-y-1 hover:shadow-[14px_14px_0_#C6F24E] lg:grid-cols-[1.15fr_0.85fr]">
+                <div className="relative h-64 overflow-hidden lg:h-full lg:min-h-[440px]">
+                  <PostCover
+                    post={featured}
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
-                <div className="flex items-center gap-4 text-xs text-white/75">
-                  <span className="flex items-center gap-1.5">
-                    <Clock size={14} /> {featured.readTime}
+                <div className="flex flex-col justify-between gap-10 p-7 md:p-10">
+                  <span className="w-fit rounded-full bg-[#070B12] px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-[#C6F24E]">
+                    {featured.category}
                   </span>
-                  <span>{formatDate(featured.updatedAt ?? featured.publishedAt)}</span>
-                  <span className="ml-auto flex items-center gap-2 rounded-full bg-[#C6F24E] px-5 py-2.5 text-sm font-bold text-[#070B12]">
-                    Leer <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-                  </span>
+                  <div>
+                    <h2 className="text-3xl font-bold leading-[1.05] tracking-tight text-white [font-family:var(--font-display)] md:text-4xl">
+                      {featured.title}
+                    </h2>
+                    <p className="mt-5 leading-relaxed text-white/80">{featured.excerpt}</p>
+                  </div>
+                  <div className="flex items-center gap-4 text-xs text-white/75">
+                    <span className="flex items-center gap-1.5">
+                      <Clock size={14} /> {featured.readTime}
+                    </span>
+                    <span>{formatDate(featured.updatedAt ?? featured.publishedAt)}</span>
+                    <span className="ml-auto flex items-center gap-2 rounded-full bg-[#C6F24E] px-5 py-2.5 text-sm font-bold text-[#070B12]">
+                      Leer <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </article>
-          </Link>
-        )}
+              </article>
+            </Link>
+          )}
 
-        {/* GRILLA */}
-        {rest.length > 0 && (
-          <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {rest.map((post, i) => {
-              const Icon = CATEGORY_META[post.category].icon;
-              return (
-                <Link key={post.id} href={`/blog/${post.slug}`} className="group block h-full">
-                  <article className="flex h-full flex-col">
-                    <div className="relative h-52 w-full overflow-hidden rounded-3xl border border-white/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[8px_8px_0_#C6F24E]">
-                      <PostCover
-                        post={post}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#070B12]/85 px-3 py-1.5 text-xs font-medium text-[#C6F24E] backdrop-blur-sm">
-                        <Icon size={14} />
-                        {post.category}
-                      </span>
-                    </div>
-                    <div className="flex flex-grow flex-col pt-5">
-                      <div className="mb-3 flex items-center gap-3 font-mono text-xs text-[#8593A8]">
-                        <span className="text-[#C6F24E]">{String(i + 2).padStart(2, '0')}</span>
-                        <span className="h-px flex-1 bg-white/15" />
-                        <span className="flex items-center gap-1.5">
-                          <Clock size={13} /> {post.readTime}
+          {/* GRILLA */}
+          {rest.length > 0 && (
+            <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {rest.map((post, i) => {
+                const Icon = CATEGORY_META[post.category].icon;
+                return (
+                  <Link key={post.id} href={`/blog/${post.slug}`} className="group block h-full">
+                    <article className="flex h-full flex-col">
+                      <div className="relative h-52 w-full overflow-hidden rounded-3xl border border-white/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[8px_8px_0_#C6F24E]">
+                        <PostCover
+                          post={post}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#070B12]/85 px-3 py-1.5 text-xs font-medium text-[#C6F24E] backdrop-blur-sm">
+                          <Icon size={14} />
+                          {post.category}
                         </span>
                       </div>
-                      <h2 className="line-clamp-3 text-xl font-bold leading-snug tracking-tight text-white transition-colors [font-family:var(--font-display)] group-hover:text-[#C6F24E]">
-                        {post.title}
-                      </h2>
-                      <p className="mb-5 mt-3 line-clamp-3 flex-grow text-sm leading-relaxed text-[#A5B1C4]">
-                        {post.excerpt}
-                      </p>
-                      <span className="flex items-center gap-1 text-sm font-semibold text-[#C6F24E]">
-                        Leer artículo
-                        <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:rotate-45" />
-                      </span>
-                    </div>
-                  </article>
-                </Link>
-              );
-            })}
-          </div>
-        )}
+                      <div className="flex flex-grow flex-col pt-5">
+                        <div className="mb-3 flex items-center gap-3 font-mono text-xs text-[#8593A8]">
+                          <span className="text-[#C6F24E]">{String(i + 2).padStart(2, '0')}</span>
+                          <span className="h-px flex-1 bg-white/15" />
+                          <span className="flex items-center gap-1.5">
+                            <Clock size={13} /> {post.readTime}
+                          </span>
+                        </div>
+                        <h2 className="line-clamp-3 text-xl font-bold leading-snug tracking-tight text-white transition-colors [font-family:var(--font-display)] group-hover:text-[#C6F24E]">
+                          {post.title}
+                        </h2>
+                        <p className="mb-5 mt-3 line-clamp-3 flex-grow text-sm leading-relaxed text-[#A5B1C4]">
+                          {post.excerpt}
+                        </p>
+                        <span className="flex items-center gap-1 text-sm font-semibold text-[#C6F24E]">
+                          Leer artículo
+                          <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:rotate-45" />
+                        </span>
+                      </div>
+                    </article>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </div>
 
         {/* SOLUCIONES POR RUBRO */}
         <section className="mt-28" aria-labelledby="rubros-title">

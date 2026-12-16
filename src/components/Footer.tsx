@@ -13,7 +13,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="border-t border-[#243049] bg-[#0B111B] text-[#A5B1C4]">
+    <footer className="border-t border-[#243049] bg-[#070B12] text-[#E8EDF5]">
       <div className="mx-auto max-w-6xl px-6 py-10">
         
         {/* Fila 1: Newsletter Compacto */}
