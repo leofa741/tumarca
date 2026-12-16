@@ -163,7 +163,7 @@ export default function HomeContent() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => trackClick('whatsapp_click', 'hero_video', 'Contactar por WhatsApp')}
-                                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1F4FFF] px-8 py-4 text-base font-semibold text-white shadow-lg shadow-[#1F4FFF]/20 transition-all hover:bg-[#3B63FF] hover:shadow-[#1F4FFF]/40"
+                                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C6F24E] px-8 py-4 text-base font-semibold text-[#0B111B] shadow-lg shadow-[#1F4FFF]/20 transition-all hover:bg-[#25D366] hover:shadow-[#1F4FFF]/40 hover:text-white"
                             >
                                 <MessageCircle size={18} /> Hablemos de tu proyecto
                             </a>
