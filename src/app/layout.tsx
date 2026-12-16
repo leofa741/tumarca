@@ -24,15 +24,14 @@ const bodyFont = Inter({
   variable: "--font-body",
   display: "swap",
 });
-
 export const metadata: Metadata = {
   title: {
-    default: "Tu Marca AR | Diseño Web y Desarrollo de Software",
-    template: "%s | Tu Marca AR"
+    default: "Tu Marca AR | Desarrollo de sistemas web a medida",
+    template: "%s | Tu Marca AR",
   },
-  description: "Transformamos tu negocio con branding estratégico, diseño web premium y marketing digital basado en datos. +50 marcas transformadas desde 2015. ¡Consultoría gratuita!",
+  description:
+    "Desarrollamos sistemas web a medida para distribuidoras, consultorios e inmobiliarias: pedidos, stock, turnos y gestión interna. Contanos tu proyecto.",
   metadataBase: new URL("https://tumarca.ar"),
-  // ... puedes agregar el resto de tu metadata aquí
 };
 
 export default function RootLayout({
