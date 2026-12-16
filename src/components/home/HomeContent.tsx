@@ -7,15 +7,16 @@ import SchemaMarkup from '../SchemaMarkup';
 import { trackClick } from '@/lib/trackClick';
 import { useSectionTracker } from '@/app/(marketing)/components/useSectionTracker';
 import VisitTracker from '@/app/(marketing)/components/VisitTracker';
+import HistoriasReales from '../contar';
 
 
 
 
-const display = IBM_Plex_Sans({ 
-  subsets: ['latin'], 
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-display',
-  display: 'swap',
+const display = IBM_Plex_Sans({
+    subsets: ['latin'],
+    weight: ['400', '500', '600', '700'],
+    variable: '--font-display',
+    display: 'swap',
 });
 const body = Inter({ subsets: ['latin'], variable: '--font-body' });
 
@@ -83,31 +84,31 @@ export default function HomeContent() {
     // =========================================================================
     // TRACKERS DE SECCIÓN AVANZADOS (Con onEngagement para asegurar el registro)
     // =========================================================================
-    const { ref: refHero } = useSectionTracker({ 
-        sectionId: 'home', 
+    const { ref: refHero } = useSectionTracker({
+        sectionId: 'home',
         sectionName: 'Inicio - Hero',
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Hero'); }
     });
-  
-    const { ref: refSoluciones } = useSectionTracker({ 
-        sectionId: 'soluciones', 
+
+    const { ref: refSoluciones } = useSectionTracker({
+        sectionId: 'soluciones',
         sectionName: 'Inicio - Soluciones',
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Soluciones'); }
     });
- 
 
-    const { ref: refModulos } = useSectionTracker({ 
-        sectionId: 'modulos', 
+
+    const { ref: refModulos } = useSectionTracker({
+        sectionId: 'modulos',
         sectionName: 'Inicio - Módulos',
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - Módulos'); }
     });
 
-  
-    const { ref: refCta } = useSectionTracker({ 
-        sectionId: 'cta', 
+
+    const { ref: refCta } = useSectionTracker({
+        sectionId: 'cta',
         sectionName: 'Inicio - CTA',
         minReadTime: 3000,
         onEngagement: (data) => { if (data.eventType === 'read') console.log('🎯 Sección leída: Inicio - CTA'); }
@@ -116,10 +117,10 @@ export default function HomeContent() {
     return (
         <>
             <SchemaMarkup type="home" />
-            
+
             {/* refHero en el main para capturar el inicio inmediatamente */}
             <main ref={refHero} className={`${display.variable} ${body.variable} min-h-screen overflow-x-hidden bg-[#0B111B] text-[#E8EDF5] [font-family:var(--font-body)]`}>
-            
+
                 {/* ================================================================= */}
                 {/* HERO CON VIDEO DE FONDO */}
                 {/* ================================================================= */}
@@ -130,9 +131,9 @@ export default function HomeContent() {
                     </video>
 
                     <div className="absolute inset-0 bg-gradient-to-b from-[#0B111B]/70 via-[#0B111B]/80 to-[#0B111B]" />
-                    
+
                     <div className="relative z-10 mx-auto max-w-5xl px-6 text-center pt-20">
-                        <br/>
+                        <br />
                         <div className="inline-flex items-center gap-2 rounded-full border border-[#243049] bg-[#121B2A]/80 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-[#7C9BFF] backdrop-blur-sm mb-8">
                             <span className="relative flex h-2 w-2">
                                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3DD598] opacity-75"></span>
@@ -140,9 +141,9 @@ export default function HomeContent() {
                             </span>
                             Desarrollo de Software & Soluciones Digitales
                         </div>
-    
-                          {/* VisitTracker marca la entrada del visitante a la página apenas se monta */}
-                    <VisitTracker pageName="Home" />
+
+                        {/* VisitTracker marca la entrada del visitante a la página apenas se monta */}
+                        <VisitTracker pageName="Home" />
 
                         <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white [font-family:var(--font-display)] md:text-6xl lg:text-7xl">
                             Tecnología a medida que{' '}
@@ -157,7 +158,7 @@ export default function HomeContent() {
                         </p>
 
                         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                            <a 
+                            <a
                                 href={WA('Hola, me gustaría conocer más sobre sus servicios de desarrollo a medida.')}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -166,7 +167,7 @@ export default function HomeContent() {
                             >
                                 <MessageCircle size={18} /> Hablemos de tu proyecto
                             </a>
-                            <a 
+                            <a
                                 href="#soluciones"
                                 className="group inline-flex items-center justify-center gap-2 rounded-lg border border-[#E8EDF5]/20 bg-white/5 px-8 py-4 text-base font-semibold text-[#E8EDF5] transition-all hover:bg-white/10"
                             >
@@ -182,7 +183,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* SECCIÓN: NUESTRO ENFOQUE */}
-                <section  className="border-b border-[#243049] bg-[#121B2A] px-6 py-16">
+                <section className="border-b border-[#243049] bg-[#121B2A] px-6 py-16">
                     <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
                         {[
                             { icon: ShieldCheck, title: 'Control Total', desc: 'Tus datos no dependen de terceros ni de suscripciones mensuales a software genérico.' },
@@ -200,126 +201,10 @@ export default function HomeContent() {
                     </div>
                 </section>
 
-
-{/* DEMO / PRUEBA DE VALOR */}
-<section id="soluciones" ref={refSoluciones} className="mx-auto max-w-5xl px-6 py-20">
-    <div className="mb-10 text-center md:text-left">
-        <span className="mb-3 inline-block rounded-full border border-[#243049] bg-[#121B2A] px-3 py-1 text-xs font-medium text-[#8593A8]">
-            Ejemplo real · Panadería "Don Julio"
-        </span>
-        <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">
-            Así se ve un día cualquiera en tu depósito
-        </h2>
-        <p className="mt-3 max-w-2xl text-[#A5B1C4]">
-            Sin planillas de Excel, sin cuadernos perdidos. Cada movimiento queda registrado con quién lo hizo, por qué y a qué hora.
-        </p>
-    </div>
-
-    <figure
-        aria-label="Ejemplo de bitácora de stock"
-        className="rounded-2xl border border-[#243049] bg-[#121B2A] shadow-2xl shadow-black/40"
-    >
-        {/* Barra superior tipo app real */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1D2740] px-6 py-4">
-            <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1F4FFF]/20 text-[#7C9BFF]">
-                    <Package size={18} />
-                </div>
-                <div>
-                    <p className="text-sm font-semibold text-white">Movimientos de hoy</p>
-                    <p className="text-xs text-[#8593A8]">Miércoles 16 de diciembre · Depósito central</p>
-                </div>
-            </div>
-            <div className="flex items-center gap-2">
-                <span className="flex items-center gap-1.5 rounded-full bg-[#3DD598]/10 px-2.5 py-1 text-xs font-medium text-[#3DD598]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#3DD598] animate-pulse" />
-                    En vivo
-                </span>
-                <span className="rounded-md border border-[#243049] bg-[#0D1422] px-2.5 py-1 text-xs text-[#A5B1C4]">
-                    Filtrar: Todos
-                </span>
-            </div>
-        </div>
-
-        {/* Tabla con datos reales */}
-        <div className="overflow-x-auto px-6 pb-2 pt-4 md:px-8">
-            <table className="w-full text-left text-sm">
-                <thead>
-                    <tr className="border-b border-[#1D2740] text-xs uppercase tracking-wider text-[#8593A8]">
-                        <th className="pb-3 font-medium">Hora</th>
-                        <th className="pb-3 font-medium">Movimiento</th>
-                        <th className="hidden pb-3 font-medium sm:table-cell">Producto</th>
-                        <th className="hidden pb-3 font-medium md:table-cell">Responsable</th>
-                        <th className="pb-3 text-right font-medium">Cantidad</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {ledger.map(([when, kind, item, qty, user, note], idx) => (
-                        <tr
-                            key={idx}
-                            className="border-b border-[#1D2740]/60 transition-colors hover:bg-[#1F4FFF]/5 last:border-b-0"
-                        >
-                            <td className="py-3.5 pr-4 font-mono text-xs text-[#8593A8] whitespace-nowrap">
-                                {when}
-                            </td>
-                            <td className="py-3.5 pr-4">
-                                <div className="font-medium text-[#E8EDF5]">{kind}</div>
-                                {note && (
-                                    <div className="mt-0.5 text-xs text-[#8593A8] italic">
-                                        "{note}"
-                                    </div>
-                                )}
-                            </td>
-                            <td className="hidden py-3.5 pr-4 text-[#A5B1C4] sm:table-cell">
-                                {item}
-                            </td>
-                            <td className="hidden py-3.5 pr-4 md:table-cell">
-                                <div className="flex items-center gap-2">
-                                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1F4FFF]/15 text-[10px] font-semibold text-[#7C9BFF]">
-                                        {user?.[0] ?? "?"}
-                                    </span>
-                                    <span className="text-[#A5B1C4]">{user}</span>
-                                </div>
-                            </td>
-                            <td
-                                className={`py-3.5 text-right font-bold tabular-nums ${
-                                    qty.startsWith('+')
-                                        ? 'text-[#3DD598]'
-                                        : qty.startsWith('−')
-                                        ? 'text-[#E8EDF5]'
-                                        : 'text-[#F5B84F]'
-                                }`}
-                            >
-                                {qty}
-                                {qty.startsWith('±') && (
-                                    <span className="ml-1 text-[10px] font-medium uppercase text-[#F5B84F]">
-                                        Ajuste
-                                    </span>
-                                )}
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        </div>
-
-        {/* Footer tipo app: resumen del día */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1D2740] bg-[#0D1422]/40 px-6 py-4 text-sm md:px-8">
-            <p className="flex items-center gap-2 text-[#A5B1C4]">
-                <Check size={16} className="text-[#3DD598]" />
-                <span>
-                    <strong className="text-white">14 movimientos</strong> registrados hoy · Última sync hace 2 min
-                </span>
-            </p>
-            <button className="text-xs font-medium text-[#7C9BFF] hover:text-[#9BB3FF] transition-colors">
-                Ver bitácora completa →
-            </button>
-        </div>
-    </figure>
-</section>
+                <HistoriasReales whatsappUrl={WA('Hola, me gustaría conocer más sobre sus servicios de desarrollo a medida.')} />
 
                 {/* PROBLEMAS QUE RESOLVEMOS */}
-                <section  className="border-y border-[#243049] bg-[#121B2A] px-6 py-20">
+                <section className="border-y border-[#243049] bg-[#121B2A] px-6 py-20">
                     <div className="mx-auto max-w-6xl">
                         <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">¿Tu operación se siente así?</h2>
                         <ul className="mt-8 grid gap-4 md:grid-cols-2">
@@ -339,7 +224,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* CASOS DE ÉXITO */}
-                <section id="casos"  className="mx-auto max-w-6xl px-6 py-20">
+                <section id="casos" className="mx-auto max-w-6xl px-6 py-20">
                     <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Proyectos que ya están generando impacto</h2>
                     <div className="mt-10 grid gap-8 lg:grid-cols-2">
                         {cases.map((c) => (
@@ -384,7 +269,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* PROCESO DE TRABAJO */}
-                <section id="proceso"  className="mx-auto max-w-6xl px-6 py-20">
+                <section id="proceso" className="mx-auto max-w-6xl px-6 py-20">
                     <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Metodología de trabajo</h2>
                     <ol className="mt-10 grid gap-8 md:grid-cols-4">
                         {steps.map((s, i) => (
@@ -400,7 +285,7 @@ export default function HomeContent() {
                 </section>
 
                 {/* PREGUNTAS FRECUENTES */}
-                <section  className="border-t border-[#243049] bg-[#121B2A] px-6 py-20">
+                <section className="border-t border-[#243049] bg-[#121B2A] px-6 py-20">
                     <div className="mx-auto max-w-3xl">
                         <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-4xl">Preguntas frecuentes</h2>
                         <div className="mt-8 divide-y divide-[#1D2740] border-y border-[#1D2740]">
@@ -423,7 +308,7 @@ export default function HomeContent() {
                         <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-display)] md:text-5xl">Hablemos sobre el futuro de tu operación</h2>
                         <p className="mt-5 text-lg text-[#A5B1C4]">La primera reunión de relevamiento es sin costo. Analizamos tu caso y te proponemos un camino claro.</p>
                         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
-                            <a 
+                            <a
                                 href={WA('Hola, me gustaría agendar una reunión para evaluar un sistema de gestión a medida.')}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -432,7 +317,7 @@ export default function HomeContent() {
                             >
                                 <MessageCircle size={20} /> Agendar una reunión
                             </a>
-                            <a 
+                            <a
                                 href="/contact"
                                 onClick={() => trackClick('contact_request', 'cta_final', 'Formulario de contacto')}
                                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E8EDF5]/20 bg-white/5 px-8 py-4 text-base font-semibold text-[#E8EDF5] transition-all hover:bg-white/10"

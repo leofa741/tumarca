@@ -45,9 +45,7 @@ export default function RootLayout({
     <html lang="es" className={`${display.variable} ${bodyFont.variable} ${geistSans.variable} ${geistMono.variable} ${playfair.variable}`}>
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#0B111B" /> {/* Actualizado al color oscuro */}
-
-        {/* ✅ Google Analytics 4 (GA4) */}
+        <meta name="theme-color" content="#0B111B" />       
         <Script
           id="gtag-ga4"
           strategy="afterInteractive"
