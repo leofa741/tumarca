@@ -5,8 +5,9 @@ import { motion } from 'framer-motion';
 import FormContactLanding from '../components/FormContactLanding';
 import {
     CheckCircle, XCircle, Shield, TrendingUp, Users, Smartphone,
-    BarChart2, Mail, Phone, Key, Building2, DoorOpen, 
-    Zap, LayoutDashboard, WifiOff, Clock, AlertTriangle
+    BarChart2, Mail, Phone, Key, Building2, DoorOpen,
+    Zap, LayoutDashboard, WifiOff, Clock, AlertTriangle,
+    Radio
 } from 'lucide-react';
 import VisitCounter from '../components/VisitCounter';
 import VisitTracker from '../components/VisitTracker';
@@ -91,7 +92,7 @@ const AccessControlComplexLanding = () => {
                         </h1>
 
                         <p className="text-lg text-gray-600 dark:text-gray-300 max-w-xl leading-relaxed">
-                            Gestioná el acceso a cabañas, habitaciones y áreas comunes con nuestro sistema <span className="font-semibold text-gray-900 dark:text-white">RFID + Panel Web</span>. 
+                            Gestioná el acceso a cabañas, habitaciones y áreas comunes con nuestro sistema <span className="font-semibold text-gray-900 dark:text-white">RFID + Panel Web</span>.
                             Diseñado con hardware de memoria local: <span className="font-bold text-emerald-600 dark:text-emerald-400">funciona incluso si se corta la luz o el WiFi.</span> Sin cuotas mensuales ocultas.
                         </p>
 
@@ -150,13 +151,13 @@ const AccessControlComplexLanding = () => {
                             className="relative"
                         >
                             <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-3xl blur-2xl opacity-20 dark:opacity-30"></div>
-                            <img 
-                                src="/Control de acceso inteligente en resort.png" 
+                            <img
+                                src="/Control de acceso inteligente en resort.png"
                                 alt="Control de Acceso Inteligente para Complejos y Hospedajes - Sistema RFID con cerraduras digitales y acceso web"
                                 className="relative rounded-3xl shadow-2xl border-4 border-white dark:border-gray-700 w-full object-cover"
                             />
                             {/* Badge flotante */}
-                            <motion.div 
+                            <motion.div
                                 initial={{ scale: 0 }}
                                 animate={{ scale: 1 }}
                                 transition={{ delay: 0.8, type: "spring", stiffness: 200 }}
@@ -210,29 +211,29 @@ const AccessControlComplexLanding = () => {
                     </div>
                     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                         {[
-                            { 
-                                icon: <WifiOff className="w-8 h-8" />, 
-                                title: "Resiliencia Offline (ESP32)", 
-                                desc: "Las credenciales se guardan en la memoria local de la placa. Si se va la luz o el WiFi, el tag RFID sigue abriendo la puerta.", 
-                                color: "text-emerald-500" 
+                            {
+                                icon: <WifiOff className="w-8 h-8" />,
+                                title: "Resiliencia Offline (ESP32)",
+                                desc: "Las credenciales se guardan en la memoria local de la placa. Si se va la luz o el WiFi, el tag RFID sigue abriendo la puerta.",
+                                color: "text-emerald-500"
                             },
-                            { 
-                                icon: <LayoutDashboard className="w-8 h-8" />, 
-                                title: "Panel Administrativo Web", 
-                                desc: "Toma el control desde tu PC o celular. Abrí puertas remotamente, gestioná usuarios y revisá el historial en tiempo real.", 
-                                color: "text-blue-500" 
+                            {
+                                icon: <LayoutDashboard className="w-8 h-8" />,
+                                title: "Panel Administrativo Web",
+                                desc: "Toma el control desde tu PC o celular. Abrí puertas remotamente, gestioná usuarios y revisá el historial en tiempo real.",
+                                color: "text-blue-500"
                             },
-                            { 
-                                icon: <Shield className="w-8 h-8" />, 
-                                title: "Seguridad por Zonas", 
-                                desc: "Controlá quién accede a cabañas, piletas, gimnasios o sectores VIP con tags reutilizables y de baja fricción.", 
-                                color: "text-purple-500" 
+                            {
+                                icon: <Shield className="w-8 h-8" />,
+                                title: "Seguridad por Zonas",
+                                desc: "Controlá quién accede a cabañas, piletas, gimnasios o sectores VIP con tags reutilizables y de baja fricción.",
+                                color: "text-purple-500"
                             },
-                            { 
-                                icon: <AlertTriangle className="w-8 h-8" />, 
-                                title: "Aperturas de Emergencia", 
-                                desc: "Protocolos de seguridad integrados y mecanismos de apertura manual que garantizan el acceso en situaciones excepcionales.", 
-                                color: "text-amber-500" 
+                            {
+                                icon: <AlertTriangle className="w-8 h-8" />,
+                                title: "Aperturas de Emergencia",
+                                desc: "Protocolos de seguridad integrados y mecanismos de apertura manual que garantizan el acceso en situaciones excepcionales.",
+                                color: "text-amber-500"
                             }
                         ].map((b, i) => (
                             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
@@ -290,7 +291,12 @@ const AccessControlComplexLanding = () => {
                             { icon: <LayoutDashboard className="w-7 h-7" />, title: "Panel de Control para Dueños", desc: "Gestioná accesos, asigná roles (Admin, Limpieza, Huésped) y abrí puertas de forma remota.", color: "text-emerald-500" },
                             { icon: <Key className="w-7 h-7" />, title: "Revocación Instantánea", desc: "¿Se perdió un tag? Desactivadlo con un clic desde el panel web. Sin costos de reemplazo de cerraduras.", color: "text-blue-500" },
                             { icon: <BarChart2 className="w-7 h-7" />, title: "Auditoría en Tiempo Real", desc: "Registro digital exacto de qué credencial abrió qué puerta y a qué hora. Exportable.", color: "text-purple-500" },
-                            { icon: <Clock className="w-7 h-7" />, title: "Roadmap: QR y PIN", desc: "Desarrollo activo de integración con códigos QR dinámicos y teclados PIN para check-in 100% digital.", color: "text-amber-500" }
+                            {
+                                icon: <Radio className="w-7 h-7" />, // 💡 Sugerencia: Cambié <Clock /> por <Radio /> (o <Nfc />) ya que representa mejor la tecnología RFID. Si prefieres mantener <Clock />, solo cámbialo de vuelta.
+                                title: "Roadmap: Tags y Tarjetas RFID",
+                                desc: "Desarrollo activo de integración con lectores RFID para un check-in rápido, seguro y sin contacto mediante tags y tarjetas de proximidad.",
+                                color: "text-blue-500" // 💡 Sugerencia: El azul o índigo suelen asociarse mejor con tecnología/seguridad RFID, pero puedes dejar "text-amber-500" si quieres mantener la coherencia visual con el resto de tus tarjetas.
+                            }
                         ].map((f, i) => (
                             <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
                                 className="flex items-start space-x-4 bg-white dark:bg-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow">
@@ -339,17 +345,17 @@ const AccessControlComplexLanding = () => {
                     <div>
                         <h3 className="font-bold text-lg text-white mb-4">Contacto</h3>
                         <div className="space-y-3">
-                          
+
                             <div className="flex items-center gap-3"><Phone className="w-5 h-5 text-emerald-400" /><a href="tel:+5491141461312" className="hover:text-emerald-400 transition-colors">11-4146-1312</a></div>
                         </div>
                     </div>
                     <div>
-                         <span className="inline-block bg-emerald-500/20 text-emerald-300 px-3 py-1.5 mb-1.5 rounded-full text-xs font-medium border border-emerald-500/30">
+                        <span className="inline-block bg-emerald-500/20 text-emerald-300 px-3 py-1.5 mb-1.5 rounded-full text-xs font-medium border border-emerald-500/30">
                             Desarrollo Web • IoT • Seguridad • Automatización
                         </span>
-                       
+
                         <div className="flex items-center  "><Mail className="w-5 h-5 text-emerald-400" /><a href="mailto:hola@tumarca.ar" className="hover:text-emerald-400 transition-colors">hola@tumarca.ar</a></div>
-                       
+
                     </div>
                 </div>
                 <div className="border-t border-gray-800 mt-10 pt-8 text-center text-gray-500 text-sm">
