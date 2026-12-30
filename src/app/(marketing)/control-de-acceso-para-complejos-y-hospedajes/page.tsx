@@ -13,6 +13,7 @@ import VisitTracker from '../components/VisitTracker';
 import { useSectionTracker } from '../components/useSectionTracker';
 import { trackClick } from '@/lib/rackClick'; // Asumo que es trackClick, corregido de 'rackClick' si fue typo
 
+
 const AccessControlComplexLanding = () => {
     const [darkMode, setDarkMode] = useState(false);
 
@@ -338,20 +339,21 @@ const AccessControlComplexLanding = () => {
                     <div>
                         <h3 className="font-bold text-lg text-white mb-4">Contacto</h3>
                         <div className="space-y-3">
-                            <div className="flex items-center gap-3"><Mail className="w-5 h-5 text-emerald-400" /><a href="mailto:hola@tumarca.ar" className="hover:text-emerald-400 transition-colors">hola@tumarca.ar</a></div>
+                          
                             <div className="flex items-center gap-3"><Phone className="w-5 h-5 text-emerald-400" /><a href="tel:+5491141461312" className="hover:text-emerald-400 transition-colors">11-4146-1312</a></div>
                         </div>
                     </div>
                     <div>
-                        <h3 className="font-bold text-lg text-white mb-4">Puentes Digitales</h3>
-                        <p className="mb-3 text-sm">info@puentesdigitales.com.ar</p>
-                        <span className="inline-block bg-emerald-500/20 text-emerald-300 px-3 py-1.5 rounded-full text-xs font-medium border border-emerald-500/30">
+                         <span className="inline-block bg-emerald-500/20 text-emerald-300 px-3 py-1.5 mb-1.5 rounded-full text-xs font-medium border border-emerald-500/30">
                             Desarrollo Web • IoT • Seguridad • Automatización
                         </span>
+                       
+                        <div className="flex items-center  "><Mail className="w-5 h-5 text-emerald-400" /><a href="mailto:hola@tumarca.ar" className="hover:text-emerald-400 transition-colors">hola@tumarca.ar</a></div>
+                       
                     </div>
                 </div>
                 <div className="border-t border-gray-800 mt-10 pt-8 text-center text-gray-500 text-sm">
-                    <p>© {new Date().getFullYear()} tumarca.ar + Puentes Digitales. Todos los derechos reservados.</p>
+                    <p>© {new Date().getFullYear()} tumarca.ar.  Todos los derechos reservados.</p>
                 </div>
             </footer>
         </div>
